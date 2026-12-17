@@ -2,6 +2,8 @@
 
 PolicyLens answers questions about a bank’s risk policies and shows the exact passage behind each answer.
 
+Full project context, including data generation, evaluation method, and measured results, is in [`CONTEXT.md`](CONTEXT.md).
+
 **Synthetic-data notice:** Harborline Bank, every policy, limit, minute and incident in this repository is invented. Scores below come from that synthetic corpus and may be higher than on real documents.
 
 ## Results
