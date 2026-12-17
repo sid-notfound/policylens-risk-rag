@@ -1,0 +1,33 @@
+{
+  "question": "What is the single-borrower exposure limit today?",
+  "user_id": "credit_officer",
+  "as_of": "2026-12-17",
+  "top5": [
+    {
+      "chunk_id": "CRD-EXP::3.0::4.1",
+      "heading": "Clause 4.1 Single-borrower exposure limit",
+      "text": "### Clause 4.1 Single-borrower exposure limit\n\nThe single-borrower exposure limit is 7.5 percent of Common Equity Tier 1 capital."
+    },
+    {
+      "chunk_id": "CRD-MIN-2025-11::1.0::2.1",
+      "heading": "Clause 2.1 Decision",
+      "text": "### Clause 2.1 Decision\n\nThe committee noted that the single-borrower limit in force on that date was 10.0 percent of CET1, under Credit Exposure Limits Policy version 2.0."
+    },
+    {
+      "chunk_id": "CRD-EXP::3.0::5.1",
+      "heading": "Clause 5.1 Breach",
+      "text": "### Clause 5.1 Breach\n\nA single-borrower limit breach is reported to the Credit Risk Committee within 1 business day."
+    },
+    {
+      "chunk_id": "CRD-MIN-2026-03::1.0::2.1",
+      "heading": "Clause 2.1 Decision",
+      "text": "### Clause 2.1 Decision\n\nThe committee approved Credit Exposure Limits Policy version 3.0, with a 7.5 percent single-borrower limit effective 1 April 2026."
+    },
+    {
+      "chunk_id": "PUB-GLS::3.0::1.2",
+      "heading": "Clause 1.2 Single-borrower exposure",
+      "text": "### Clause 1.2 Single-borrower exposure\n\nSingle-borrower exposure is the credit exposure to one obligor, after eligible credit risk mitigation."
+    }
+  ],
+  "latency_ms": 96.40912502072752
+}

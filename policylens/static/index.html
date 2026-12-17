@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PolicyLens</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header>
+    <p class="kicker">Harborline Bank · synthetic demo</p>
+    <h1>PolicyLens</h1>
+    <p class="lede">Ask a risk-policy question. The answer cites the passage it used, respects versions and access rights, and refuses when the documents have no answer.</p>
+  </header>
+
+  <main>
+    <form id="ask-form">
+      <label>
+        Who is asking
+        <select id="user_id" name="user_id"></select>
+      </label>
+      <label>
+        As of
+        <input id="as_of" name="as_of" type="date" value="2026-12-17" />
+      </label>
+      <label class="full">
+        Question
+        <textarea id="question" name="question" rows="3" required>What is the single-borrower exposure limit today?</textarea>
+      </label>
+      <button type="submit">Ask</button>
+    </form>
+
+    <section id="status" hidden></section>
+    <section id="answer" hidden></section>
+    <section id="passages" hidden></section>
+  </main>
+
+  <footer>
+    All documents in this demo are synthetic. No real bank or customer data is used.
+  </footer>
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+{
+  "methods": {
+    "bm25": {
+      "n_answerable": 74,
+      "recall_at_5": 0.9864864864864865,
+      "mrr": 0.9301801801801803,
+      "latency_ms_p50": 15.91547898715362,
+      "latency_ms_p95": 19.604132894892246
+    },
+    "vector": {
+      "n_answerable": 74,
+      "recall_at_5": 0.972972972972973,
+      "mrr": 0.8851351351351351,
+      "latency_ms_p50": 15.629667032044381,
+      "latency_ms_p95": 19.092066603479907
+    },
+    "hybrid": {
+      "n_answerable": 74,
+      "recall_at_5": 0.9864864864864865,
+      "mrr": 0.952027027027027,
+      "latency_ms_p50": 15.445895551238209,
+      "latency_ms_p95": 19.45821437984704
+    },
+    "hybrid_rerank": {
+      "n_answerable": 74,
+      "recall_at_5": 1.0,
+      "mrr": 0.9335585585585587,
+      "latency_ms_p50": 81.38462505303323,
+      "latency_ms_p95": 96.17290045134723
+    }
+  },
+  "date_filter": {
+    "with_date_filter": {
+      "version_questions": 18,
+      "superseded_or_not_yet_effective_passages_in_top5": 0,
+      "questions_with_any_such_passage": 0
+    },
+    "without_date_filter": {
+      "version_questions": 18,
+      "superseded_or_not_yet_effective_passages_in_top5": 45,
+      "questions_with_any_such_passage": 17
+    }
+  },
+  "restricted_leaks": 0,
+  "restricted_leak_examples": [],
+  "memory_mb_max_rss": 433.515625,
+  "rerank_enabled": true
+}

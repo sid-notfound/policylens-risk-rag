@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: policylens-risk-rag
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: ENABLE_RERANK
+        value: "false"
+      - key: OPENROUTER_MODEL
+        value: z-ai/glm-5.3:free
+      - key: ASK_RATE_LIMIT_PER_HOUR
+        value: "20"
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: ADMIN_TOKEN
+        generateValue: true

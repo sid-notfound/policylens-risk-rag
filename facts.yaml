@@ -1,0 +1,1288 @@
+# Harborline Bank — synthetic risk facts.
+# This file is the source of truth. The generator turns it into documents
+# and questions. Numbers here are the gold answers.
+
+meta:
+  bank: Harborline Bank
+  seed: 42
+  as_of: "2026-12-17"
+  currency: INR
+
+roles:
+  - id: public
+    description: Material any authenticated demo user may read
+  - id: analyst
+    description: Front-office risk analyst
+  - id: credit
+    description: Credit risk desk
+  - id: market
+    description: Market risk desk
+  - id: liquidity
+    description: Liquidity risk desk
+  - id: operations
+    description: Operational risk desk
+  - id: restricted
+    description: Board and supervisory papers
+  - id: auditor
+    description: Internal audit
+  - id: admin
+    description: Service administrator
+
+users:
+  - id: retail_analyst
+    display_name: Retail analyst
+    roles: [public, analyst]
+  - id: credit_officer
+    display_name: Credit officer
+    roles: [public, analyst, credit]
+  - id: market_officer
+    display_name: Market risk officer
+    roles: [public, analyst, market]
+  - id: liquidity_officer
+    display_name: Liquidity officer
+    roles: [public, analyst, liquidity]
+  - id: ops_officer
+    display_name: Operational risk officer
+    roles: [public, analyst, operations]
+  - id: auditor
+    display_name: Internal auditor
+    roles: [public, analyst, credit, market, liquidity, operations, restricted, auditor]
+  - id: admin
+    display_name: Administrator
+    roles: [public, analyst, credit, market, liquidity, operations, restricted, auditor, admin]
+
+# Access lists always include admin. Restricted papers are visible to
+# auditor and admin only.
+
+documents:
+  - id: PUB-GOV
+    title: Risk Governance Framework
+    domain: public
+    doc_type: policy
+    access_roles: [public, analyst, credit, market, liquidity, operations, restricted, auditor, admin]
+    versions:
+      - version: "1.0"
+        effective_date: "2024-01-15"
+        superseded_date: "2025-12-31"
+        status: superseded
+        clauses:
+          - id: "1.1"
+            heading: Purpose
+            text: This framework sets how Harborline Bank identifies, measures and reports risk. The Chief Risk Officer reports to the Board Risk Committee.
+          - id: "2.1"
+            heading: Three lines
+            text: Business units own risk. The risk function challenges them. Internal audit provides independent assurance.
+          - id: "3.1"
+            heading: Policy review
+            text: Material risk policies are reviewed at least once every 18 months.
+      - version: "2.0"
+        effective_date: "2026-01-01"
+        superseded_date: null
+        status: current
+        clauses:
+          - id: "1.1"
+            heading: Purpose
+            text: This framework sets how Harborline Bank identifies, measures and reports risk. The Chief Risk Officer reports to the Board Risk Committee and attends every Board meeting.
+          - id: "2.1"
+            heading: Three lines
+            text: Business units own risk. The independent risk function challenges them. Internal audit provides independent assurance to the Audit Committee.
+          - id: "3.1"
+            heading: Policy review
+            text: Material risk policies are reviewed at least once every 12 months, or sooner after a material incident.
+          - id: "4.2"
+            heading: Escalation
+            text: A breach of a Board-approved limit is escalated to the Chief Risk Officer within 4 hours of detection.
+
+  - id: PUB-COC
+    title: Code of Conduct
+    domain: public
+    doc_type: policy
+    access_roles: [public, analyst, credit, market, liquidity, operations, restricted, auditor, admin]
+    versions:
+      - version: "1.1"
+        effective_date: "2025-04-01"
+        superseded_date: null
+        status: current
+        clauses:
+          - id: "1.1"
+            heading: Gifts
+            text: Staff may not accept a gift worth more than INR 2,500 from a customer or vendor.
+          - id: "2.1"
+            heading: Personal dealing
+            text: Staff must pre-clear personal trades in listed securities with Compliance.
+          - id: "3.1"
+            heading: Conflicts
+            text: A conflict of interest is declared in writing before the related decision is taken.
+
+  - id: PUB-DIS
+    title: Public Disclosure Standard
+    domain: public
+    doc_type: policy
+    access_roles: [public, analyst, credit, market, liquidity, operations, restricted, auditor, admin]
+    versions:
+      - version: "1.0"
+        effective_date: "2025-01-01"
+        superseded_date: null
+        status: current
+        clauses:
+          - id: "1.1"
+            heading: Pillar 3 timing
+            text: Harborline Bank publishes its Pillar 3 disclosure within 45 days of quarter end.
+          - id: "2.1"
+            heading: Restatement
+            text: A published capital ratio is restated if the error exceeds 10 basis points.
+
+  - id: PUB-CMP
+    title: Customer Complaints Policy
+    domain: public
+    doc_type: policy
+    access_roles: [public, analyst, credit, market, liquidity, operations, restricted, auditor, admin]
+    versions:
+      - version: "1.0"
+        effective_date: "2024-07-01"
+        superseded_date: null
+        status: current
+        clauses:
+          - id: "1.1"
+            heading: Acknowledgement
+            text: A written complaint is acknowledged within 3 business days.
+          - id: "2.1"
+            heading: Resolution
+            text: Harborline Bank aims to close a standard complaint within 21 calendar days.
+
+  - id: PUB-GLS
+    title: Risk Glossary
+    domain: public
+    doc_type: reference
+    access_roles: [public, analyst, credit, market, liquidity, operations, restricted, auditor, admin]
+    versions:
+      - version: "3.0"
+        effective_date: "2026-01-01"
+        superseded_date: null
+        status: current
+        clauses:
+          - id: "1.1"
+            heading: CET1
+            text: Common Equity Tier 1 capital is the highest-quality regulatory capital of the bank.
+          - id: "1.2"
+            heading: Single-borrower exposure
+            text: Single-borrower exposure is the credit exposure to one obligor, after eligible credit risk mitigation.
+          - id: "1.3"
+            heading: LCR
+            text: The Liquidity Coverage Ratio is high-quality liquid assets divided by net cash outflows over 30 days.
+          - id: "1.4"
+            heading: VaR
+            text: Value-at-Risk is a loss estimate at a stated confidence level over a stated holding period.
+
+  - id: PUB-APP
+    title: Model Risk Approval Standard
+    domain: public
+    doc_type: policy
+    access_roles: [public, analyst, credit, market, liquidity, operations, restricted, auditor, admin]
+    versions:
+      - version: "1.0"
+        effective_date: "2025-06-01"
+        superseded_date: null
+        status: current
+        clauses:
+          - id: "1.1"
+            heading: Approval
+            text: A material model is approved by the Model Risk Committee before first production use.
+          - id: "2.1"
+            heading: Review cycle
+            text: A material model is independently reviewed at least once every 24 months.
+          - id: "4.2"
+            heading: Override
+            text: A model override that changes a capital number is logged and reviewed within 5 business days.
+
+  - id: PUB-DATA
+    title: Data Classification Standard
+    domain: public
+    doc_type: policy
+    access_roles: [public, analyst, credit, market, liquidity, operations, restricted, auditor, admin]
+    versions:
+      - version: "1.0"
+        effective_date: "2025-03-01"
+        superseded_date: null
+        status: current
+        clauses:
+          - id: "1.1"
+            heading: Classes
+            text: Data is classed as Public, Internal, Confidential or Restricted.
+          - id: "2.1"
+            heading: Restricted handling
+            text: Restricted data is stored only on approved systems and is not copied to personal devices.
+          - id: "3.1"
+            heading: Retention
+            text: Risk committee minutes are retained for 10 years.
+
+  - id: PUB-MIN-2026-02
+    title: Board Risk Committee public summary February 2026
+    domain: public
+    doc_type: minutes
+    access_roles: [public, analyst, credit, market, liquidity, operations, restricted, auditor, admin]
+    versions:
+      - version: "1.0"
+        effective_date: "2026-02-18"
+        superseded_date: null
+        status: current
+        clauses:
+          - id: "1.1"
+            heading: Attendance
+            text: The Board Risk Committee met on 18 February 2026. The public summary records that credit, market and liquidity reports were noted.
+          - id: "2.1"
+            heading: Decision
+            text: The committee asked management to table a revised Credit Exposure Limits Policy in April 2026.
+
+  - id: CRD-EXP
+    title: Credit Exposure Limits Policy
+    domain: credit
+    doc_type: policy
+    access_roles: [credit, auditor, admin]
+    versions:
+      - version: "1.0"
+        effective_date: "2024-03-01"
+        superseded_date: "2025-06-30"
+        status: superseded
+        clauses:
+          - id: "1.1"
+            heading: Scope
+            text: This policy sets credit exposure limits for Harborline Bank.
+          - id: "4.1"
+            heading: Single-borrower exposure limit
+            text: The single-borrower exposure limit is 8.0 percent of Common Equity Tier 1 capital.
+          - id: "4.2"
+            heading: Group exposure limit
+            text: The borrower-group exposure limit is 15.0 percent of Common Equity Tier 1 capital.
+          - id: "4.3"
+            heading: Connected borrower limit
+            text: The connected-borrower exposure limit is 12.0 percent of Common Equity Tier 1 capital.
+      - version: "2.0"
+        effective_date: "2025-07-01"
+        superseded_date: "2026-03-31"
+        status: superseded
+        clauses:
+          - id: "1.1"
+            heading: Scope
+            text: This policy sets credit exposure limits for Harborline Bank. Version 2.0 replaces version 1.0.
+          - id: "4.1"
+            heading: Single-borrower exposure limit
+            text: The single-borrower exposure limit is 10.0 percent of Common Equity Tier 1 capital.
+          - id: "4.2"
+            heading: Group exposure limit
+            text: The borrower-group exposure limit is 18.0 percent of Common Equity Tier 1 capital.
+          - id: "4.3"
+            heading: Connected borrower limit
+            text: The connected-borrower exposure limit is 14.0 percent of Common Equity Tier 1 capital.
+      - version: "3.0"
+        effective_date: "2026-04-01"
+        superseded_date: null
+        status: current
+        clauses:
+          - id: "1.1"
+            heading: Scope
+            text: This policy sets credit exposure limits for Harborline Bank. Version 3.0 replaces version 2.0 and is the current policy.
+          - id: "4.1"
+            heading: Single-borrower exposure limit
+            text: The single-borrower exposure limit is 7.5 percent of Common Equity Tier 1 capital.
+          - id: "4.2"
+            heading: Group exposure limit
+            text: The borrower-group exposure limit is 12.5 percent of Common Equity Tier 1 capital.
+          - id: "4.3"
+            heading: Connected borrower limit
+            text: The connected-borrower exposure limit is 11.0 percent of Common Equity Tier 1 capital.
+          - id: "5.1"
+            heading: Breach
+            text: A single-borrower limit breach is reported to the Credit Risk Committee within 1 business day.
+
+  - id: CRD-CON
+    title: Credit Concentration Policy
+    domain: credit
+    doc_type: policy
+    access_roles: [credit, auditor, admin]
+    versions:
+      - version: "1.0"
+        effective_date: "2024-05-01"
+        superseded_date: "2026-01-31"
+        status: superseded
+        clauses:
+          - id: "1.1"
+            heading: Sector cap
+            text: Exposure to a single industry sector shall not exceed 22.0 percent of the credit portfolio.
+          - id: "4.2"
+            heading: Geography cap
+            text: Exposure to a single state shall not exceed 30.0 percent of the credit portfolio.
+      - version: "2.0"
+        effective_date: "2026-02-01"
+        superseded_date: null
+        status: current
+        clauses:
+          - id: "1.1"
+            heading: Sector cap
+            text: Exposure to a single industry sector shall not exceed 18.0 percent of the credit portfolio.
+          - id: "4.2"
+            heading: Geography cap
+            text: Exposure to a single state shall not exceed 25.0 percent of the credit portfolio.
+          - id: "5.1"
+            heading: Watch
+            text: A sector that reaches 90 percent of its cap is placed on the concentration watchlist.
+
+  - id: CRD-LTV
+    title: Residential Mortgage LTV Policy
+    domain: credit
+    doc_type: policy
+    access_roles: [credit, auditor, admin]
+    versions:
+      - version: "1.0"
+        effective_date: "2024-02-01"
+        superseded_date: "2025-09-30"
+        status: superseded
+        clauses:
+          - id: "2.1"
+            heading: Maximum LTV
+            text: The maximum loan-to-value ratio for a residential mortgage is 85 percent.
+          - id: "2.2"
+            heading: Second home
+            text: The maximum loan-to-value ratio for a second residential home is 75 percent.
+      - version: "2.0"
+        effective_date: "2025-10-01"
+        superseded_date: null
+        status: current
+        clauses:
+          - id: "2.1"
+            heading: Maximum LTV
+            text: The maximum loan-to-value ratio for a residential mortgage is 80 percent.
+          - id: "2.2"
+            heading: Second home
+            text: The maximum loan-to-value ratio for a second residential home is 70 percent.
+          - id: "3.1"
+            heading: Valuation
+            text: A residential mortgage valuation older than 12 months is refreshed before drawdown.
+
+  - id: CRD-HFL
+    title: Home Finance Limit Schedule
+    domain: credit
+    doc_type: schedule
+    access_roles: [credit, auditor, admin]
+    versions:
+      - version: "1.0"
+        effective_date: "2025-10-01"
+        superseded_date: null
+        status: current
+        clauses:
+          - id: "1.1"
+            heading: Product name
+            text: The Home Finance product is a residential mortgage originated by the retail desk.
+          - id: "2.1"
+            heading: Maximum LTV
+            text: The maximum loan-to-value ratio for Home Finance is 80 percent, matching the residential mortgage policy.
+          - id: "2.3"
+            heading: Ticket size
+            text: A Home Finance loan above INR 5 crore needs two credit signatures.
+
+  - id: CRD-CML
+    title: Commercial Mortgage LTV Policy
+    domain: credit
+    doc_type: policy
+    access_roles: [credit, auditor, admin]
+    versions:
+      - version: "1.0"
+        effective_date: "2025-10-01"
+        superseded_date: null
+        status: current
+        clauses:
+          - id: "2.1"
+            heading: Maximum LTV
+            text: The maximum loan-to-value ratio for a commercial mortgage is 70 percent.
+          - id: "2.2"
+            heading: Income cover
+            text: A commercial mortgage requires a debt-service cover of at least 1.25 times.
+          - id: "4.2"
+            heading: Review
+            text: A commercial mortgage is reviewed if occupancy falls below 80 percent.
+
+  - id: CRD-CNS
+    title: Construction Lending Policy
+    domain: credit
+    doc_type: policy
+    access_roles: [credit, auditor, admin]
+    versions:
+      - version: "1.0"
+        effective_date: "2025-10-01"
+        superseded_date: null
+        status: current
+        clauses:
+          - id: "2.1"
+            heading: Maximum LTV
+            text: The maximum loan-to-value ratio for construction lending is 55 percent of completed value.
+          - id: "2.2"
+            heading: Pre-sales
+            text: Construction drawdown beyond 40 percent of the facility requires 30 percent pre-sales.
+          - id: "4.2"
+            heading: Monitoring
+            text: A construction site is inspected at least once every 90 days.
+
+  - id: CRD-COL
+    title: Collateral Valuation Policy
+    domain: credit
+    doc_type: policy
+    access_roles: [credit, auditor, admin]
+    versions:
+      - version: "1.0"
+        effective_date: "2025-01-01"
+        superseded_date: null
+        status: current
+        clauses:
+          - id: "1.1"
+            heading: Panel
+            text: Collateral is valued by a bank-approved valuer who is independent of the originating officer.
+          - id: "2.1"
+            heading: Haircut gold
+            text: Gold collateral carries a 25 percent valuation haircut.
+          - id: "2.2"
+            heading: Haircut listed equity
+            text: Listed equity collateral carries a 40 percent valuation haircut.
+
+  - id: CRD-PRO
+    title: Credit Provisioning Policy
+    domain: credit
+    doc_type: policy
+    access_roles: [credit, auditor, admin]
+    versions:
+      - version: "1.0"
+        effective_date: "2024-04-01"
+        superseded_date: "2025-12-31"
+        status: superseded
+        clauses:
+          - id: "3.1"
+            heading: Stage 3 cover
+            text: A Stage 3 secured loan is provisioned at not less than 40 percent of the unsecured portion.
+          - id: "3.2"
+            heading: Unsecured retail
+            text: An unsecured retail loan 90 days past due is provisioned at 50 percent.
+      - version: "2.0"
+        effective_date: "2026-01-01"
+        superseded_date: null
+        status: current
+        clauses:
+          - id: "3.1"
+            heading: Stage 3 cover
+            text: A Stage 3 secured loan is provisioned at not less than 50 percent of the unsecured portion.
+          - id: "3.2"
+            heading: Unsecured retail
+            text: An unsecured retail loan 90 days past due is provisioned at 70 percent.
+          - id: "4.1"
+            heading: Overlay
+            text: Management overlays above INR 10 crore are approved by the Credit Risk Committee.
+
+  - id: CRD-SME
+    title: SME Credit Policy
+    domain: credit
+    doc_type: policy
+    access_roles: [credit, auditor, admin]
+    versions:
+      - version: "1.0"
+        effective_date: "2025-08-01"
+        superseded_date: null
+        status: current
+        clauses:
+          - id: "1.1"
+            heading: Ticket
+            text: An SME facility above INR 15 crore is treated as a mid-corporate credit.
+          - id: "2.1"
+            heading: Unsecured SME
+            text: The unsecured share of an SME facility shall not exceed 20 percent of the sanctioned amount.
+          - id: "4.2"
+            heading: Renewal
+            text: An SME working-capital line is renewed at least once every 12 months.
+
+  - id: CRD-RET
+    title: Retail Unsecured Credit Policy
+    domain: credit
+    doc_type: policy
+    access_roles: [credit, auditor, admin]
+    versions:
+      - version: "1.0"
+        effective_date: "2025-05-01"
+        superseded_date: null
+        status: current
+        clauses:
+          - id: "1.1"
+            heading: Personal loan cap
+            text: A personal loan shall not exceed INR 25 lakh without a co-borrower.
+          - id: "2.1"
+            heading: FOIR
+            text: The fixed-obligation-to-income ratio for a personal loan shall not exceed 50 percent.
+          - id: "4.2"
+            heading: Cooling off
+            text: A declined personal loan application is not re-opened for 90 days unless new income evidence is provided.
+
+  - id: CRD-LRG
+    title: Large Exposure Reporting Standard
+    domain: credit
+    doc_type: standard
+    access_roles: [credit, auditor, admin]
+    versions:
+      - version: "1.0"
+        effective_date: "2025-01-01"
+        superseded_date: null
+        status: current
+        clauses:
+          - id: "1.1"
+            heading: Threshold
+            text: A large exposure is any exposure of 10 percent or more of Tier 1 capital.
+          - id: "2.1"
+            heading: Reporting
+            text: Large exposures are reported to the Credit Risk Committee every month.
+          - id: "4.2"
+            heading: Breach pack
+            text: A large-exposure breach pack is issued within 2 business days.
+
+  - id: CRD-MIN-2025-11
+    title: Credit Risk Committee minutes November 2025
+    domain: credit
+    doc_type: minutes
+    access_roles: [credit, auditor, admin]
+    versions:
+      - version: "1.0"
+        effective_date: "2025-11-12"
+        superseded_date: null
+        status: current
+        clauses:
+          - id: "1.1"
+            heading: Attendance
+            text: The Credit Risk Committee met on 12 November 2025.
+          - id: "2.1"
+            heading: Decision
+            text: The committee noted that the single-borrower limit in force on that date was 10.0 percent of CET1, under Credit Exposure Limits Policy version 2.0.
+          - id: "3.1"
+            heading: Action
+            text: The committee asked Policy to draft a tighter single-borrower limit for 2026.
+
+  - id: CRD-MIN-2026-03
+    title: Credit Risk Committee minutes March 2026
+    domain: credit
+    doc_type: minutes
+    access_roles: [credit, auditor, admin]
+    versions:
+      - version: "1.0"
+        effective_date: "2026-03-18"
+        superseded_date: null
+        status: current
+        clauses:
+          - id: "1.1"
+            heading: Attendance
+            text: The Credit Risk Committee met on 18 March 2026.
+          - id: "2.1"
+            heading: Decision
+            text: The committee approved Credit Exposure Limits Policy version 3.0, with a 7.5 percent single-borrower limit effective 1 April 2026.
+          - id: "3.1"
+            heading: Note
+            text: Version 2.0 remains in force until 31 March 2026.
+
+  - id: CRD-INC-2025-08
+    title: Credit limit breach incident August 2025
+    domain: credit
+    doc_type: incident
+    access_roles: [credit, auditor, admin]
+    versions:
+      - version: "1.0"
+        effective_date: "2025-08-21"
+        superseded_date: null
+        status: current
+        clauses:
+          - id: "1.1"
+            heading: Event
+            text: On 21 August 2025 a mid-corporate group reached 18.4 percent of CET1, above the then borrower-group limit of 18.0 percent.
+          - id: "2.1"
+            heading: Cause
+            text: Two facilities were booked under different group codes and were not aggregated.
+          - id: "3.1"
+            heading: Action
+            text: Group coding was repaired and the excess was reduced within 9 business days.
+
+  - id: CRD-PROC
+    title: Credit sanctioning procedure
+    domain: credit
+    doc_type: procedure
+    access_roles: [credit, auditor, admin]
+    versions:
+      - version: "1.0"
+        effective_date: "2025-01-01"
+        superseded_date: null
+        status: current
+        clauses:
+          - id: "1.1"
+            heading: Dual control
+            text: A credit sanction above INR 50 crore requires two independent credit signatures.
+          - id: "4.2"
+            heading: File completeness
+            text: A sanction file is incomplete if the latest financials are older than 18 months.
+
+  - id: MKT-VAR
+    title: Market Risk VaR Policy
+    domain: market
+    doc_type: policy
+    access_roles: [market, auditor, admin]
+    versions:
+      - version: "1.0"
+        effective_date: "2024-06-01"
+        superseded_date: "2025-11-30"
+        status: superseded
+        clauses:
+          - id: "2.1"
+            heading: Confidence
+            text: Trading-book VaR is measured at 99 percent confidence over a 1-day holding period.
+          - id: "3.1"
+            heading: Desk limit
+            text: The bank-wide trading-book VaR limit is INR 42 crore.
+          - id: "4.2"
+            heading: Breach
+            text: A VaR limit breach is reported to the Market Risk Committee on the same day.
+      - version: "2.0"
+        effective_date: "2025-12-01"
+        superseded_date: null
+        status: current
+        clauses:
+          - id: "2.1"
+            heading: Confidence
+            text: Trading-book VaR is measured at 99 percent confidence over a 1-day holding period.
+          - id: "3.1"
+            heading: Desk limit
+            text: The bank-wide trading-book VaR limit is INR 35 crore.
+          - id: "4.2"
+            heading: Breach
+            text: A VaR limit breach is reported to the Market Risk Committee within 2 hours of detection.
+          - id: "5.1"
+            heading: Backtest
+            text: A desk with more than 4 VaR exceptions in 250 days is placed on enhanced monitoring.
+
+  - id: MKT-TRD
+    title: Trading Book Limits
+    domain: market
+    doc_type: policy
+    access_roles: [market, auditor, admin]
+    versions:
+      - version: "1.0"
+        effective_date: "2024-06-01"
+        superseded_date: "2025-11-30"
+        status: superseded
+        clauses:
+          - id: "2.1"
+            heading: Rates desk
+            text: The rates desk PV01 limit is INR 18 lakh per basis point.
+          - id: "2.2"
+            heading: Stop loss
+            text: The rates desk monthly stop-loss is INR 12 crore.
+      - version: "2.0"
+        effective_date: "2025-12-01"
+        superseded_date: null
+        status: current
+        clauses:
+          - id: "2.1"
+            heading: Rates desk
+            text: The rates desk PV01 limit is INR 14 lakh per basis point.
+          - id: "2.2"
+            heading: Stop loss
+            text: The rates desk monthly stop-loss is INR 9 crore.
+          - id: "4.2"
+            heading: After hours
+            text: After-hours trading needs Market Risk approval before the order is released.
+
+  - id: MKT-FX
+    title: FX Position Limits
+    domain: market
+    doc_type: policy
+    access_roles: [market, auditor, admin]
+    versions:
+      - version: "1.0"
+        effective_date: "2025-12-01"
+        superseded_date: null
+        status: current
+        clauses:
+          - id: "2.1"
+            heading: Overnight net open
+            text: The overnight net open FX position limit is INR 24 crore.
+          - id: "2.2"
+            heading: Intraday
+            text: The intraday net open FX position limit is INR 40 crore.
+          - id: "4.2"
+            heading: Currency
+            text: A single-currency overnight position shall not exceed INR 12 crore.
+
+  - id: MKT-EQ
+    title: Equity Trading Limits
+    domain: market
+    doc_type: policy
+    access_roles: [market, auditor, admin]
+    versions:
+      - version: "1.0"
+        effective_date: "2025-12-01"
+        superseded_date: null
+        status: current
+        clauses:
+          - id: "2.1"
+            heading: Overnight net
+            text: The overnight net equity position limit is INR 25 crore.
+          - id: "2.2"
+            heading: Single name
+            text: A single-name equity position shall not exceed INR 6 crore.
+          - id: "4.2"
+            heading: Halt
+            text: Equity trading in a name is halted if the position loss reaches INR 1.5 crore in one day.
+
+  - id: MKT-IRR
+    title: Interest Rate Risk in the Banking Book
+    domain: market
+    doc_type: policy
+    access_roles: [market, auditor, admin]
+    versions:
+      - version: "1.0"
+        effective_date: "2025-07-01"
+        superseded_date: null
+        status: current
+        clauses:
+          - id: "2.1"
+            heading: EVE
+            text: The economic-value-of-equity decline under the standard rate shock shall not exceed 15 percent of Tier 1 capital.
+          - id: "2.2"
+            heading: NII
+            text: The one-year net interest income decline under the standard rate shock shall not exceed 8 percent of baseline NII.
+          - id: "4.2"
+            heading: Frequency
+            text: IRRBB is measured at least once every month.
+
+  - id: MKT-STRESS
+    title: Market Stress Testing Standard
+    domain: market
+    doc_type: standard
+    access_roles: [market, auditor, admin]
+    versions:
+      - version: "1.0"
+        effective_date: "2025-04-01"
+        superseded_date: null
+        status: current
+        clauses:
+          - id: "1.1"
+            heading: Frequency
+            text: Market stress tests are run at least once every quarter.
+          - id: "2.1"
+            heading: Severe loss
+            text: A severe market stress loss above INR 80 crore is escalated to the Board Risk Committee.
+          - id: "4.2"
+            heading: Reverse
+            text: A reverse stress test is run at least once a year.
+
+  - id: MKT-MIN-2026-02
+    title: Market Risk Committee minutes February 2026
+    domain: market
+    doc_type: minutes
+    access_roles: [market, auditor, admin]
+    versions:
+      - version: "1.0"
+        effective_date: "2026-02-10"
+        superseded_date: null
+        status: current
+        clauses:
+          - id: "1.1"
+            heading: Attendance
+            text: The Market Risk Committee met on 10 February 2026.
+          - id: "2.1"
+            heading: Decision
+            text: The committee confirmed that the trading-book VaR limit of INR 35 crore remains in force under Market Risk VaR Policy version 2.0.
+
+  - id: MKT-INC-2026-01
+    title: VaR limit breach incident January 2026
+    domain: market
+    doc_type: incident
+    access_roles: [market, auditor, admin]
+    versions:
+      - version: "1.0"
+        effective_date: "2026-01-14"
+        superseded_date: null
+        status: current
+        clauses:
+          - id: "1.1"
+            heading: Event
+            text: On 14 January 2026 trading-book VaR reached INR 37.2 crore, above the INR 35 crore limit.
+          - id: "2.1"
+            heading: Cause
+            text: A rates hedge was booked one day late after a system cutoff.
+          - id: "3.1"
+            heading: Action
+            text: The hedge was completed the next morning and VaR returned inside the limit.
+
+  - id: MKT-PROC
+    title: Desk control procedure
+    domain: market
+    doc_type: procedure
+    access_roles: [market, auditor, admin]
+    versions:
+      - version: "1.0"
+        effective_date: "2025-12-01"
+        superseded_date: null
+        status: current
+        clauses:
+          - id: "1.1"
+            heading: Independent price
+            text: Trading positions are independently priced at least once every business day.
+          - id: "4.2"
+            heading: Unexplained P&L
+            text: An unexplained daily P&L above INR 50 lakh is investigated on the same day.
+
+  - id: LIQ-LCR
+    title: Liquidity Coverage Ratio Policy
+    domain: liquidity
+    doc_type: policy
+    access_roles: [liquidity, auditor, admin]
+    versions:
+      - version: "1.0"
+        effective_date: "2024-04-01"
+        superseded_date: "2025-12-31"
+        status: superseded
+        clauses:
+          - id: "2.1"
+            heading: Internal floor
+            text: Harborline Bank holds an internal LCR floor of 110 percent.
+          - id: "3.1"
+            heading: Currency
+            text: Material-currency LCR is monitored if liabilities in that currency exceed 5 percent of total liabilities.
+          - id: "4.2"
+            heading: Breach
+            text: An LCR print below the internal floor is reported to ALCO within 1 business day.
+      - version: "2.0"
+        effective_date: "2026-01-01"
+        superseded_date: null
+        status: current
+        clauses:
+          - id: "2.1"
+            heading: Internal floor
+            text: Harborline Bank holds an internal LCR floor of 120 percent.
+          - id: "3.1"
+            heading: Currency
+            text: Material-currency LCR is monitored if liabilities in that currency exceed 5 percent of total liabilities.
+          - id: "4.2"
+            heading: Breach
+            text: An LCR print below the internal floor is reported to ALCO on the same day.
+          - id: "5.1"
+            heading: Early warning
+            text: An LCR print below 125 percent triggers the liquidity early-warning review.
+
+  - id: LIQ-NSFR
+    title: Net Stable Funding Ratio Policy
+    domain: liquidity
+    doc_type: policy
+    access_roles: [liquidity, auditor, admin]
+    versions:
+      - version: "1.0"
+        effective_date: "2026-01-01"
+        superseded_date: null
+        status: current
+        clauses:
+          - id: "2.1"
+            heading: Internal floor
+            text: Harborline Bank holds an internal NSFR floor of 110 percent.
+          - id: "4.2"
+            heading: Frequency
+            text: NSFR is reported to ALCO at least once every month.
+
+  - id: LIQ-CFP
+    title: Contingency Funding Plan
+    domain: liquidity
+    doc_type: policy
+    access_roles: [liquidity, auditor, admin]
+    versions:
+      - version: "1.0"
+        effective_date: "2025-09-01"
+        superseded_date: null
+        status: current
+        clauses:
+          - id: "2.1"
+            heading: Activation
+            text: The contingency funding plan is activated if LCR falls below 110 percent or wholesale markets close for 2 consecutive days.
+          - id: "3.1"
+            heading: Survival
+            text: The plan is designed to cover 30 days of stressed outflows without market access.
+          - id: "4.2"
+            heading: Drill
+            text: A contingency funding drill is run at least once every 12 months.
+
+  - id: LIQ-FTP
+    title: Funds Transfer Pricing Standard
+    domain: liquidity
+    doc_type: standard
+    access_roles: [liquidity, auditor, admin]
+    versions:
+      - version: "1.0"
+        effective_date: "2025-04-01"
+        superseded_date: null
+        status: current
+        clauses:
+          - id: "1.1"
+            heading: Curve
+            text: Funds transfer pricing uses the bank's internal term liquidity curve, not the overnight rate alone.
+          - id: "2.1"
+            heading: Contingent
+            text: Undrawn committed lines carry a contingent liquidity charge of 15 basis points.
+          - id: "4.2"
+            heading: Review
+            text: The FTP curve is reviewed at least once every quarter.
+
+  - id: LIQ-HQLA
+    title: HQLA Eligibility Note
+    domain: liquidity
+    doc_type: note
+    access_roles: [liquidity, auditor, admin]
+    versions:
+      - version: "1.0"
+        effective_date: "2026-01-01"
+        superseded_date: null
+        status: current
+        clauses:
+          - id: "1.1"
+            heading: Level 1
+            text: Cash, central-bank reserves and qualifying government securities count as Level 1 high-quality liquid assets.
+          - id: "2.1"
+            heading: Haircut
+            text: Level 2A assets carry a 15 percent haircut in the LCR stock.
+          - id: "4.2"
+            heading: Encumbrance
+            text: Encumbered assets are excluded from the HQLA stock.
+
+  - id: LIQ-MIN-2026-01
+    title: ALCO minutes January 2026
+    domain: liquidity
+    doc_type: minutes
+    access_roles: [liquidity, auditor, admin]
+    versions:
+      - version: "1.0"
+        effective_date: "2026-01-20"
+        superseded_date: null
+        status: current
+        clauses:
+          - id: "1.1"
+            heading: Attendance
+            text: ALCO met on 20 January 2026.
+          - id: "2.1"
+            heading: Decision
+            text: ALCO confirmed the internal LCR floor of 120 percent under Liquidity Coverage Ratio Policy version 2.0.
+
+  - id: LIQ-INC-2025-12
+    title: Intraday liquidity incident December 2025
+    domain: liquidity
+    doc_type: incident
+    access_roles: [liquidity, auditor, admin]
+    versions:
+      - version: "1.0"
+        effective_date: "2025-12-09"
+        superseded_date: null
+        status: current
+        clauses:
+          - id: "1.1"
+            heading: Event
+            text: On 9 December 2025 the intraday liquidity buffer fell to INR 180 crore, below the INR 250 crore operating floor then in use.
+          - id: "2.1"
+            heading: Cause
+            text: Two large outgoing payments were released before matching inflows arrived.
+          - id: "3.1"
+            heading: Action
+            text: Payment release was paused for 47 minutes until inflows settled.
+
+  - id: LIQ-PROC
+    title: Intraday monitoring procedure
+    domain: liquidity
+    doc_type: procedure
+    access_roles: [liquidity, auditor, admin]
+    versions:
+      - version: "1.0"
+        effective_date: "2026-01-01"
+        superseded_date: null
+        status: current
+        clauses:
+          - id: "1.1"
+            heading: Floor
+            text: The current intraday liquidity operating floor is INR 300 crore.
+          - id: "2.1"
+            heading: Frequency
+            text: Intraday liquidity is checked at least once every 30 minutes during market hours.
+          - id: "4.2"
+            heading: Escalation
+            text: A breach of the intraday floor is escalated to the Treasurer within 15 minutes.
+
+  - id: OPS-INC
+    title: Incident Management Policy
+    domain: operations
+    doc_type: policy
+    access_roles: [operations, auditor, admin]
+    versions:
+      - version: "1.0"
+        effective_date: "2024-08-01"
+        superseded_date: "2025-10-31"
+        status: superseded
+        clauses:
+          - id: "2.1"
+            heading: Severity 1 clock
+            text: A severity-1 operational incident is declared within 60 minutes of detection.
+          - id: "3.1"
+            heading: Customer impact
+            text: A customer-impacting outage longer than 4 hours is a severity-1 incident.
+      - version: "2.0"
+        effective_date: "2025-11-01"
+        superseded_date: null
+        status: current
+        clauses:
+          - id: "2.1"
+            heading: Severity 1 clock
+            text: A severity-1 operational incident is declared within 30 minutes of detection.
+          - id: "3.1"
+            heading: Customer impact
+            text: A customer-impacting outage longer than 2 hours is a severity-1 incident.
+          - id: "4.2"
+            heading: Root cause
+            text: A severity-1 incident root-cause report is due within 10 business days.
+
+  - id: OPS-VEN
+    title: Third Party Risk Policy
+    domain: operations
+    doc_type: policy
+    access_roles: [operations, auditor, admin]
+    versions:
+      - version: "1.0"
+        effective_date: "2025-06-01"
+        superseded_date: null
+        status: current
+        clauses:
+          - id: "2.1"
+            heading: Material vendor
+            text: A vendor is material if annual spend exceeds INR 5 crore or the service supports a critical process.
+          - id: "3.1"
+            heading: Exit plan
+            text: A material vendor contract includes an exit plan that can be executed within 90 days.
+          - id: "4.2"
+            heading: Review
+            text: A material vendor is reassessed at least once every 12 months.
+
+  - id: OPS-BCM
+    title: Business Continuity Policy
+    domain: operations
+    doc_type: policy
+    access_roles: [operations, auditor, admin]
+    versions:
+      - version: "1.0"
+        effective_date: "2025-03-01"
+        superseded_date: null
+        status: current
+        clauses:
+          - id: "2.1"
+            heading: RTO payments
+            text: The recovery-time objective for the payments platform is 2 hours.
+          - id: "2.2"
+            heading: RPO payments
+            text: The recovery-point objective for the payments platform is 15 minutes.
+          - id: "4.2"
+            heading: Test
+            text: A full continuity test of a critical process is run at least once every 12 months.
+
+  - id: OPS-CYB
+    title: Cyber Risk Policy
+    domain: operations
+    doc_type: policy
+    access_roles: [operations, auditor, admin]
+    versions:
+      - version: "1.0"
+        effective_date: "2025-09-01"
+        superseded_date: null
+        status: current
+        clauses:
+          - id: "2.1"
+            heading: Patching
+            text: A critical vulnerability on an internet-facing system is patched within 7 days.
+          - id: "2.2"
+            heading: Privileged access
+            text: Privileged access is reviewed at least once every 90 days.
+          - id: "4.2"
+            heading: Incident
+            text: A confirmed cyber incident is reported to the Chief Risk Officer within 1 hour.
+
+  - id: OPS-KRI
+    title: Operational Risk KRI Standard
+    domain: operations
+    doc_type: standard
+    access_roles: [operations, auditor, admin]
+    versions:
+      - version: "1.0"
+        effective_date: "2025-11-01"
+        superseded_date: null
+        status: current
+        clauses:
+          - id: "1.1"
+            heading: Failed payments
+            text: The failed-payment KRI amber threshold is 0.40 percent of daily payment count.
+          - id: "1.2"
+            heading: Open incidents
+            text: More than 3 open severity-1 or severity-2 incidents is a red KRI.
+          - id: "4.2"
+            heading: Reporting
+            text: KRIs are reported to the Operational Risk Committee every month.
+
+  - id: OPS-MIN-2026-04
+    title: Operational Risk Committee minutes April 2026
+    domain: operations
+    doc_type: minutes
+    access_roles: [operations, auditor, admin]
+    versions:
+      - version: "1.0"
+        effective_date: "2026-04-08"
+        superseded_date: null
+        status: current
+        clauses:
+          - id: "1.1"
+            heading: Attendance
+            text: The Operational Risk Committee met on 8 April 2026.
+          - id: "2.1"
+            heading: Decision
+            text: The committee confirmed Incident Management Policy version 2.0, including the 30-minute severity-1 declaration clock.
+
+  - id: OPS-OUT-2026-05
+    title: Payment outage incident May 2026
+    domain: operations
+    doc_type: incident
+    access_roles: [operations, auditor, admin]
+    versions:
+      - version: "1.0"
+        effective_date: "2026-05-03"
+        superseded_date: null
+        status: current
+        clauses:
+          - id: "1.1"
+            heading: Event
+            text: On 3 May 2026 the retail payments platform was unavailable for 2 hours and 18 minutes.
+          - id: "2.1"
+            heading: Classification
+            text: The outage was declared a severity-1 incident under Incident Management Policy version 2.0.
+          - id: "3.1"
+            heading: Cause
+            text: A database failover did not complete because a standby replica was out of date.
+
+  - id: OPS-PROC
+    title: Incident ticket procedure
+    domain: operations
+    doc_type: procedure
+    access_roles: [operations, auditor, admin]
+    versions:
+      - version: "1.0"
+        effective_date: "2025-11-01"
+        superseded_date: null
+        status: current
+        clauses:
+          - id: "1.1"
+            heading: Logging
+            text: Every operational incident is logged in the incident system before the end of the shift.
+          - id: "4.2"
+            heading: Customer notice
+            text: Customer notice is issued if a severity-1 outage lasts longer than 60 minutes.
+
+  - id: RST-BOARD
+    title: Board Risk Appetite Statement
+    domain: restricted
+    doc_type: board_paper
+    access_roles: [restricted, auditor, admin]
+    versions:
+      - version: "1.0"
+        effective_date: "2026-01-01"
+        superseded_date: null
+        status: current
+        clauses:
+          - id: "1.1"
+            heading: Capital appetite
+            text: The Board's internal CET1 management buffer is 250 basis points above the regulatory minimum.
+          - id: "2.1"
+            heading: Earnings
+            text: The Board will not accept a planned annual loss. An unplanned loss above INR 120 crore is outside appetite.
+          - id: "4.2"
+            heading: Credit watch
+            text: Internally, a single-name exposure above 6.0 percent of CET1 is placed on the Board watchlist even if it is inside the published policy limit.
+
+  - id: RST-REC
+    title: Recovery Plan Trigger Levels
+    domain: restricted
+    doc_type: board_paper
+    access_roles: [restricted, auditor, admin]
+    versions:
+      - version: "1.0"
+        effective_date: "2025-12-01"
+        superseded_date: null
+        status: current
+        clauses:
+          - id: "2.1"
+            heading: CET1 trigger
+            text: Recovery options are prepared if CET1 falls to 11.5 percent.
+          - id: "2.2"
+            heading: LCR trigger
+            text: Recovery options are prepared if LCR falls to 105 percent.
+          - id: "4.2"
+            heading: Governance
+            text: The recovery plan is owned by the Chief Financial Officer and reviewed by the Board twice a year.
+
+  - id: RST-EXAM
+    title: Supervisory Examination Findings 2025
+    domain: restricted
+    doc_type: exam
+    access_roles: [restricted, auditor, admin]
+    versions:
+      - version: "1.0"
+        effective_date: "2025-11-28"
+        superseded_date: null
+        status: current
+        clauses:
+          - id: "1.1"
+            heading: Finding
+            text: The 2025 examination asked Harborline Bank to tighten group-exposure aggregation after the August 2025 credit incident.
+          - id: "2.1"
+            heading: Deadline
+            text: The aggregation remediation is due by 31 March 2026.
+          - id: "4.2"
+            heading: Classification
+            text: This examination paper is Restricted and is not for desk circulation.
+
+  - id: RST-STRESS
+    title: Reverse Stress Scenario Losses
+    domain: restricted
+    doc_type: board_paper
+    access_roles: [restricted, auditor, admin]
+    versions:
+      - version: "1.0"
+        effective_date: "2026-02-01"
+        superseded_date: null
+        status: current
+        clauses:
+          - id: "1.1"
+            heading: Scenario
+            text: The 2026 reverse stress case combines a property-price fall, a funding-market close and a payments outage.
+          - id: "2.1"
+            heading: Loss
+            text: The reverse stress case produces a modelled loss of INR 2,400 crore and a CET1 decline of 310 basis points.
+          - id: "4.2"
+            heading: Use
+            text: These figures are for Board recovery planning and are not a public disclosure.
+
+  - id: RST-COMP
+    title: Risk Failure Compensation Note
+    domain: restricted
+    doc_type: board_paper
+    access_roles: [restricted, auditor, admin]
+    versions:
+      - version: "1.0"
+        effective_date: "2026-03-01"
+        superseded_date: null
+        status: current
+        clauses:
+          - id: "1.1"
+            heading: Malus
+            text: A material risk-limit breach can trigger malus of up to 40 percent of unvested variable pay for the responsible desk head.
+          - id: "4.2"
+            heading: Decision
+            text: Malus decisions sit with the Remuneration Committee, not the originating desk.
+
+# Questions are listed in questions_seed.yaml so gold labels stay reviewable.
+# The generator reads both files.

@@ -1,0 +1,5 @@
+{
+  "status": "skipped",
+  "reason": "OPENROUTER_API_KEY is not set, so answer metrics were not measured.",
+  "n_test": 40
+}

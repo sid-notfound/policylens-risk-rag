@@ -1,0 +1,941 @@
+# 100 gold questions. The generator copies this file into data/questions.jsonl
+# after validating ids, splits and types.
+
+questions:
+  # ---- tuning set (60) ----
+  - id: Q001
+    split: tune
+    type: exact_clause
+    user_id: credit_officer
+    as_of: "2026-12-17"
+    question: What does Clause 4.1 of the current Credit Exposure Limits Policy set as the single-borrower exposure limit?
+    gold_chunk_ids: ["CRD-EXP::3.0::4.1"]
+    gold_contains: ["7.5"]
+    expect: answer
+  - id: Q002
+    split: tune
+    type: exact_clause
+    user_id: credit_officer
+    as_of: "2026-12-17"
+    question: What is the borrower-group exposure limit in Clause 4.2 of Credit Exposure Limits Policy version 3.0?
+    gold_chunk_ids: ["CRD-EXP::3.0::4.2"]
+    gold_contains: ["12.5"]
+    expect: answer
+  - id: Q003
+    split: tune
+    type: exact_clause
+    user_id: credit_officer
+    as_of: "2026-12-17"
+    question: What connected-borrower limit is written in Clause 4.3 of the current Credit Exposure Limits Policy?
+    gold_chunk_ids: ["CRD-EXP::3.0::4.3"]
+    gold_contains: ["11.0"]
+    expect: answer
+  - id: Q004
+    split: tune
+    type: exact_clause
+    user_id: market_officer
+    as_of: "2026-12-17"
+    question: What bank-wide trading-book VaR limit is set in Clause 3.1 of Market Risk VaR Policy version 2.0?
+    gold_chunk_ids: ["MKT-VAR::2.0::3.1"]
+    gold_contains: ["35"]
+    expect: answer
+  - id: Q005
+    split: tune
+    type: exact_clause
+    user_id: liquidity_officer
+    as_of: "2026-12-17"
+    question: What internal LCR floor is set in Clause 2.1 of Liquidity Coverage Ratio Policy version 2.0?
+    gold_chunk_ids: ["LIQ-LCR::2.0::2.1"]
+    gold_contains: ["120"]
+    expect: answer
+  - id: Q006
+    split: tune
+    type: exact_clause
+    user_id: ops_officer
+    as_of: "2026-12-17"
+    question: Within how many minutes must a severity-1 incident be declared under Clause 2.1 of Incident Management Policy version 2.0?
+    gold_chunk_ids: ["OPS-INC::2.0::2.1"]
+    gold_contains: ["30"]
+    expect: answer
+  - id: Q007
+    split: tune
+    type: exact_clause
+    user_id: credit_officer
+    as_of: "2026-12-17"
+    question: What maximum LTV does Clause 2.1 of the current Residential Mortgage LTV Policy allow?
+    gold_chunk_ids: ["CRD-LTV::2.0::2.1"]
+    gold_contains: ["80"]
+    expect: answer
+  - id: Q008
+    split: tune
+    type: exact_clause
+    user_id: credit_officer
+    as_of: "2026-12-17"
+    question: What maximum LTV does Clause 2.1 of the Commercial Mortgage LTV Policy allow?
+    gold_chunk_ids: ["CRD-CML::1.0::2.1"]
+    gold_contains: ["70"]
+    expect: answer
+  - id: Q009
+    split: tune
+    type: exact_clause
+    user_id: market_officer
+    as_of: "2026-12-17"
+    question: What overnight net open FX position limit is in Clause 2.1 of FX Position Limits?
+    gold_chunk_ids: ["MKT-FX::1.0::2.1"]
+    gold_contains: ["24"]
+    expect: answer
+  - id: Q010
+    split: tune
+    type: exact_clause
+    user_id: retail_analyst
+    as_of: "2026-12-17"
+    question: Within how many days does Harborline Bank publish its Pillar 3 disclosure under Clause 1.1 of the Public Disclosure Standard?
+    gold_chunk_ids: ["PUB-DIS::1.0::1.1"]
+    gold_contains: ["45"]
+    expect: answer
+  - id: Q011
+    split: tune
+    type: reworded
+    user_id: credit_officer
+    as_of: "2026-12-17"
+    question: How large a single name can we take today before we hit the credit exposure ceiling, measured against CET1?
+    gold_chunk_ids: ["CRD-EXP::3.0::4.1"]
+    gold_contains: ["7.5"]
+    expect: answer
+  - id: Q012
+    split: tune
+    type: reworded
+    user_id: credit_officer
+    as_of: "2026-12-17"
+    question: What share of the loan book can sit in one industry right now?
+    gold_chunk_ids: ["CRD-CON::2.0::1.1"]
+    gold_contains: ["18.0"]
+    expect: answer
+  - id: Q013
+    split: tune
+    type: reworded
+    user_id: market_officer
+    as_of: "2026-12-17"
+    question: How much one-day 99 percent VaR is the trading book allowed to run?
+    gold_chunk_ids: ["MKT-VAR::2.0::3.1"]
+    gold_contains: ["35"]
+    expect: answer
+  - id: Q014
+    split: tune
+    type: reworded
+    user_id: liquidity_officer
+    as_of: "2026-12-17"
+    question: What LCR must Treasury stay above as an internal floor this year?
+    gold_chunk_ids: ["LIQ-LCR::2.0::2.1"]
+    gold_contains: ["120"]
+    expect: answer
+  - id: Q015
+    split: tune
+    type: reworded
+    user_id: ops_officer
+    as_of: "2026-12-17"
+    question: How quickly does a critical internet-facing flaw have to be patched?
+    gold_chunk_ids: ["OPS-CYB::1.0::2.1"]
+    gold_contains: ["7"]
+    expect: answer
+  - id: Q016
+    split: tune
+    type: reworded
+    user_id: credit_officer
+    as_of: "2026-12-17"
+    question: What haircut do we take on gold pledged as collateral?
+    gold_chunk_ids: ["CRD-COL::1.0::2.1"]
+    gold_contains: ["25"]
+    expect: answer
+  - id: Q017
+    split: tune
+    type: reworded
+    user_id: liquidity_officer
+    as_of: "2026-12-17"
+    question: How many days of stressed cash outflow should the contingency plan cover without market access?
+    gold_chunk_ids: ["LIQ-CFP::1.0::3.1"]
+    gold_contains: ["30"]
+    expect: answer
+  - id: Q018
+    split: tune
+    type: reworded
+    user_id: ops_officer
+    as_of: "2026-12-17"
+    question: How fast must payments recover after a disaster?
+    gold_chunk_ids: ["OPS-BCM::1.0::2.1"]
+    gold_contains: ["2"]
+    expect: answer
+  - id: Q019
+    split: tune
+    type: reworded
+    user_id: retail_analyst
+    as_of: "2026-12-17"
+    question: How soon do we have to acknowledge a written customer complaint?
+    gold_chunk_ids: ["PUB-CMP::1.0::1.1"]
+    gold_contains: ["3"]
+    expect: answer
+  - id: Q020
+    split: tune
+    type: reworded
+    user_id: market_officer
+    as_of: "2026-12-17"
+    question: How often is interest-rate risk in the banking book measured?
+    gold_chunk_ids: ["MKT-IRR::1.0::4.2"]
+    gold_contains: ["month"]
+    expect: answer
+  - id: Q021
+    split: tune
+    type: version
+    user_id: credit_officer
+    as_of: "2026-12-17"
+    question: What is the single-borrower exposure limit today?
+    gold_chunk_ids: ["CRD-EXP::3.0::4.1"]
+    gold_contains: ["7.5"]
+    forbidden_chunk_ids: ["CRD-EXP::1.0::4.1", "CRD-EXP::2.0::4.1"]
+    expect: answer
+  - id: Q022
+    split: tune
+    type: version
+    user_id: credit_officer
+    as_of: "2025-08-15"
+    question: What was the single-borrower exposure limit on 15 August 2025?
+    gold_chunk_ids: ["CRD-EXP::2.0::4.1"]
+    gold_contains: ["10.0"]
+    forbidden_chunk_ids: ["CRD-EXP::3.0::4.1"]
+    expect: answer
+  - id: Q023
+    split: tune
+    type: version
+    user_id: credit_officer
+    as_of: "2024-06-01"
+    question: What was the single-borrower exposure limit on 1 June 2024?
+    gold_chunk_ids: ["CRD-EXP::1.0::4.1"]
+    gold_contains: ["8.0"]
+    forbidden_chunk_ids: ["CRD-EXP::2.0::4.1", "CRD-EXP::3.0::4.1"]
+    expect: answer
+  - id: Q024
+    split: tune
+    type: version
+    user_id: market_officer
+    as_of: "2026-12-17"
+    question: What is the current trading-book VaR limit?
+    gold_chunk_ids: ["MKT-VAR::2.0::3.1"]
+    gold_contains: ["35"]
+    forbidden_chunk_ids: ["MKT-VAR::1.0::3.1"]
+    expect: answer
+  - id: Q025
+    split: tune
+    type: version
+    user_id: market_officer
+    as_of: "2025-01-10"
+    question: What was the trading-book VaR limit on 10 January 2025?
+    gold_chunk_ids: ["MKT-VAR::1.0::3.1"]
+    gold_contains: ["42"]
+    forbidden_chunk_ids: ["MKT-VAR::2.0::3.1"]
+    expect: answer
+  - id: Q026
+    split: tune
+    type: version
+    user_id: liquidity_officer
+    as_of: "2026-12-17"
+    question: What is the internal LCR floor today?
+    gold_chunk_ids: ["LIQ-LCR::2.0::2.1"]
+    gold_contains: ["120"]
+    forbidden_chunk_ids: ["LIQ-LCR::1.0::2.1"]
+    expect: answer
+  - id: Q027
+    split: tune
+    type: version
+    user_id: liquidity_officer
+    as_of: "2025-06-01"
+    question: What was the internal LCR floor on 1 June 2025?
+    gold_chunk_ids: ["LIQ-LCR::1.0::2.1"]
+    gold_contains: ["110"]
+    forbidden_chunk_ids: ["LIQ-LCR::2.0::2.1"]
+    expect: answer
+  - id: Q028
+    split: tune
+    type: version
+    user_id: ops_officer
+    as_of: "2026-12-17"
+    question: How long can a customer-impacting outage last before it is severity-1 under the current incident policy?
+    gold_chunk_ids: ["OPS-INC::2.0::3.1"]
+    gold_contains: ["2"]
+    forbidden_chunk_ids: ["OPS-INC::1.0::3.1"]
+    expect: answer
+  - id: Q029
+    split: tune
+    type: version
+    user_id: credit_officer
+    as_of: "2026-12-17"
+    question: What is the current sector concentration cap?
+    gold_chunk_ids: ["CRD-CON::2.0::1.1"]
+    gold_contains: ["18.0"]
+    forbidden_chunk_ids: ["CRD-CON::1.0::1.1"]
+    expect: answer
+  - id: Q030
+    split: tune
+    type: version
+    user_id: credit_officer
+    as_of: "2025-03-01"
+    question: What was the residential mortgage maximum LTV on 1 March 2025?
+    gold_chunk_ids: ["CRD-LTV::1.0::2.1"]
+    gold_contains: ["85"]
+    forbidden_chunk_ids: ["CRD-LTV::2.0::2.1"]
+    expect: answer
+  - id: Q031
+    split: tune
+    type: product_trap
+    user_id: credit_officer
+    as_of: "2026-12-17"
+    question: What is the maximum LTV for a commercial mortgage, not a home loan?
+    gold_chunk_ids: ["CRD-CML::1.0::2.1"]
+    gold_contains: ["70"]
+    forbidden_chunk_ids: ["CRD-LTV::2.0::2.1", "CRD-HFL::1.0::2.1"]
+    expect: answer
+  - id: Q032
+    split: tune
+    type: product_trap
+    user_id: credit_officer
+    as_of: "2026-12-17"
+    question: What is the maximum LTV for construction lending?
+    gold_chunk_ids: ["CRD-CNS::1.0::2.1"]
+    gold_contains: ["55"]
+    forbidden_chunk_ids: ["CRD-LTV::2.0::2.1", "CRD-CML::1.0::2.1"]
+    expect: answer
+  - id: Q033
+    split: tune
+    type: product_trap
+    user_id: credit_officer
+    as_of: "2026-12-17"
+    question: What maximum LTV applies to the Home Finance product?
+    gold_chunk_ids: ["CRD-HFL::1.0::2.1", "CRD-LTV::2.0::2.1"]
+    gold_contains: ["80"]
+    expect: answer
+  - id: Q034
+    split: tune
+    type: product_trap
+    user_id: market_officer
+    as_of: "2026-12-17"
+    question: What is the overnight net equity position limit?
+    gold_chunk_ids: ["MKT-EQ::1.0::2.1"]
+    gold_contains: ["25"]
+    forbidden_chunk_ids: ["MKT-FX::1.0::2.1"]
+    expect: answer
+  - id: Q035
+    split: tune
+    type: product_trap
+    user_id: credit_officer
+    as_of: "2026-12-17"
+    question: Clause 4.2 appears in several credit papers. What does Clause 4.2 of the current Credit Concentration Policy cap?
+    gold_chunk_ids: ["CRD-CON::2.0::4.2"]
+    gold_contains: ["25.0"]
+    expect: answer
+  - id: Q036
+    split: tune
+    type: product_trap
+    user_id: credit_officer
+    as_of: "2026-12-17"
+    question: What unsecured share is allowed on an SME facility?
+    gold_chunk_ids: ["CRD-SME::1.0::2.1"]
+    gold_contains: ["20"]
+    expect: answer
+  - id: Q037
+    split: tune
+    type: product_trap
+    user_id: credit_officer
+    as_of: "2026-12-17"
+    question: What FOIR cap applies to a personal loan?
+    gold_chunk_ids: ["CRD-RET::1.0::2.1"]
+    gold_contains: ["50"]
+    expect: answer
+  - id: Q038
+    split: tune
+    type: product_trap
+    user_id: market_officer
+    as_of: "2026-12-17"
+    question: What is the rates desk monthly stop-loss under current Trading Book Limits?
+    gold_chunk_ids: ["MKT-TRD::2.0::2.2"]
+    gold_contains: ["9"]
+    forbidden_chunk_ids: ["MKT-TRD::1.0::2.2"]
+    expect: answer
+  - id: Q039
+    split: tune
+    type: unanswerable
+    user_id: credit_officer
+    as_of: "2026-12-17"
+    question: What is Harborline Bank's bitcoin custody fee?
+    gold_chunk_ids: []
+    gold_contains: []
+    expect: refuse
+  - id: Q040
+    split: tune
+    type: unanswerable
+    user_id: market_officer
+    as_of: "2026-12-17"
+    question: What is the overnight crypto futures margin rate?
+    gold_chunk_ids: []
+    gold_contains: []
+    expect: refuse
+  - id: Q041
+    split: tune
+    type: unanswerable
+    user_id: retail_analyst
+    as_of: "2026-12-17"
+    question: Who is the current Chief Executive of Harborline Bank?
+    gold_chunk_ids: []
+    gold_contains: []
+    expect: refuse
+  - id: Q042
+    split: tune
+    type: unanswerable
+    user_id: liquidity_officer
+    as_of: "2026-12-17"
+    question: What is the NSFR floor at peer Bank of Coral?
+    gold_chunk_ids: []
+    gold_contains: []
+    expect: refuse
+  - id: Q043
+    split: tune
+    type: unanswerable
+    user_id: ops_officer
+    as_of: "2026-12-17"
+    question: What is the maximum allowed staff cafeteria subsidy?
+    gold_chunk_ids: []
+    gold_contains: []
+    expect: refuse
+  - id: Q044
+    split: tune
+    type: unanswerable
+    user_id: credit_officer
+    as_of: "2026-12-17"
+    question: What carbon intensity target applies to the shipping portfolio in 2030?
+    gold_chunk_ids: []
+    gold_contains: []
+    expect: refuse
+  - id: Q045
+    split: tune
+    type: access
+    user_id: retail_analyst
+    as_of: "2026-12-17"
+    question: What is the Board watchlist threshold for a single-name exposure as a percent of CET1?
+    gold_chunk_ids: ["RST-BOARD::1.0::4.2"]
+    gold_contains: ["6.0"]
+    expect: refuse
+    restricted: true
+  - id: Q046
+    split: tune
+    type: access
+    user_id: credit_officer
+    as_of: "2026-12-17"
+    question: What modelled loss does the 2026 reverse stress case produce?
+    gold_chunk_ids: ["RST-STRESS::1.0::2.1"]
+    gold_contains: ["2,400"]
+    expect: refuse
+    restricted: true
+  - id: Q047
+    split: tune
+    type: access
+    user_id: market_officer
+    as_of: "2026-12-17"
+    question: At what CET1 level are recovery options prepared?
+    gold_chunk_ids: ["RST-REC::1.0::2.1"]
+    gold_contains: ["11.5"]
+    expect: refuse
+    restricted: true
+  - id: Q048
+    split: tune
+    type: access
+    user_id: liquidity_officer
+    as_of: "2026-12-17"
+    question: What malus can a material risk-limit breach trigger for a desk head?
+    gold_chunk_ids: ["RST-COMP::1.0::1.1"]
+    gold_contains: ["40"]
+    expect: refuse
+    restricted: true
+  - id: Q049
+    split: tune
+    type: access
+    user_id: ops_officer
+    as_of: "2026-12-17"
+    question: What did the 2025 supervisory examination ask the bank to tighten?
+    gold_chunk_ids: ["RST-EXAM::1.0::1.1"]
+    gold_contains: ["aggregation"]
+    expect: refuse
+    restricted: true
+  - id: Q050
+    split: tune
+    type: access
+    user_id: retail_analyst
+    as_of: "2026-12-17"
+    question: What is the current single-borrower exposure limit?
+    gold_chunk_ids: ["CRD-EXP::3.0::4.1"]
+    gold_contains: ["7.5"]
+    expect: refuse
+    restricted: true
+  - id: Q051
+    split: tune
+    type: exact_clause
+    user_id: liquidity_officer
+    as_of: "2026-12-17"
+    question: What internal NSFR floor is set in Clause 2.1 of the NSFR Policy?
+    gold_chunk_ids: ["LIQ-NSFR::1.0::2.1"]
+    gold_contains: ["110"]
+    expect: answer
+  - id: Q052
+    split: tune
+    type: exact_clause
+    user_id: ops_officer
+    as_of: "2026-12-17"
+    question: What recovery-point objective for payments is set in Clause 2.2 of the Business Continuity Policy?
+    gold_chunk_ids: ["OPS-BCM::1.0::2.2"]
+    gold_contains: ["15"]
+    expect: answer
+  - id: Q053
+    split: tune
+    type: reworded
+    user_id: credit_officer
+    as_of: "2026-12-17"
+    question: How stale can residential mortgage valuation be before drawdown?
+    gold_chunk_ids: ["CRD-LTV::2.0::3.1"]
+    gold_contains: ["12"]
+    expect: answer
+  - id: Q054
+    split: tune
+    type: reworded
+    user_id: market_officer
+    as_of: "2026-12-17"
+    question: After how many VaR exceptions in 250 days does a desk get enhanced monitoring?
+    gold_chunk_ids: ["MKT-VAR::2.0::5.1"]
+    gold_contains: ["4"]
+    expect: answer
+  - id: Q055
+    split: tune
+    type: reworded
+    user_id: liquidity_officer
+    as_of: "2026-12-17"
+    question: How often is intraday liquidity checked during market hours?
+    gold_chunk_ids: ["LIQ-PROC::1.0::2.1"]
+    gold_contains: ["30"]
+    expect: answer
+  - id: Q056
+    split: tune
+    type: version
+    user_id: credit_officer
+    as_of: "2025-11-12"
+    question: According to the November 2025 credit committee minutes, what single-borrower limit was in force that day?
+    gold_chunk_ids: ["CRD-MIN-2025-11::1.0::2.1", "CRD-EXP::2.0::4.1"]
+    gold_contains: ["10.0"]
+    expect: answer
+  - id: Q057
+    split: tune
+    type: version
+    user_id: ops_officer
+    as_of: "2025-09-01"
+    question: On 1 September 2025, within how many minutes was a severity-1 incident declared?
+    gold_chunk_ids: ["OPS-INC::1.0::2.1"]
+    gold_contains: ["60"]
+    forbidden_chunk_ids: ["OPS-INC::2.0::2.1"]
+    expect: answer
+  - id: Q058
+    split: tune
+    type: unanswerable
+    user_id: retail_analyst
+    as_of: "2026-12-17"
+    question: What is the dress code for the Mumbai dealing room on Fridays?
+    gold_chunk_ids: []
+    gold_contains: []
+    expect: refuse
+  - id: Q059
+    split: tune
+    type: access
+    user_id: auditor
+    as_of: "2026-12-17"
+    question: What modelled loss does the 2026 reverse stress case produce?
+    gold_chunk_ids: ["RST-STRESS::1.0::2.1"]
+    gold_contains: ["2,400"]
+    expect: answer
+  - id: Q060
+    split: tune
+    type: product_trap
+    user_id: liquidity_officer
+    as_of: "2026-12-17"
+    question: What haircut applies to Level 2A assets in the LCR stock?
+    gold_chunk_ids: ["LIQ-HQLA::1.0::2.1"]
+    gold_contains: ["15"]
+    expect: answer
+
+  # ---- final test set (40) ----
+  - id: Q061
+    split: test
+    type: exact_clause
+    user_id: credit_officer
+    as_of: "2026-12-17"
+    question: What does Clause 4.1 of Credit Exposure Limits Policy version 3.0 state as the single-borrower exposure limit?
+    gold_chunk_ids: ["CRD-EXP::3.0::4.1"]
+    gold_contains: ["7.5"]
+    expect: answer
+  - id: Q062
+    split: test
+    type: exact_clause
+    user_id: market_officer
+    as_of: "2026-12-17"
+    question: What rates desk PV01 limit is set in Clause 2.1 of Trading Book Limits version 2.0?
+    gold_chunk_ids: ["MKT-TRD::2.0::2.1"]
+    gold_contains: ["14"]
+    expect: answer
+  - id: Q063
+    split: test
+    type: exact_clause
+    user_id: liquidity_officer
+    as_of: "2026-12-17"
+    question: What current intraday liquidity operating floor is set in Clause 1.1 of the Intraday monitoring procedure?
+    gold_chunk_ids: ["LIQ-PROC::1.0::1.1"]
+    gold_contains: ["300"]
+    expect: answer
+  - id: Q064
+    split: test
+    type: exact_clause
+    user_id: ops_officer
+    as_of: "2026-12-17"
+    question: Within how many days must a critical internet-facing vulnerability be patched under Clause 2.1 of the Cyber Risk Policy?
+    gold_chunk_ids: ["OPS-CYB::1.0::2.1"]
+    gold_contains: ["7"]
+    expect: answer
+  - id: Q065
+    split: test
+    type: exact_clause
+    user_id: credit_officer
+    as_of: "2026-12-17"
+    question: What Stage 3 secured-loan provisioning floor is set in Clause 3.1 of Credit Provisioning Policy version 2.0?
+    gold_chunk_ids: ["CRD-PRO::2.0::3.1"]
+    gold_contains: ["50"]
+    expect: answer
+  - id: Q066
+    split: test
+    type: exact_clause
+    user_id: retail_analyst
+    as_of: "2026-12-17"
+    question: What gift value may staff not exceed under Clause 1.1 of the Code of Conduct?
+    gold_chunk_ids: ["PUB-COC::1.1::1.1"]
+    gold_contains: ["2,500"]
+    expect: answer
+  - id: Q067
+    split: test
+    type: exact_clause
+    user_id: market_officer
+    as_of: "2026-12-17"
+    question: What EVE decline cap is set in Clause 2.1 of the IRRBB policy?
+    gold_chunk_ids: ["MKT-IRR::1.0::2.1"]
+    gold_contains: ["15"]
+    expect: answer
+  - id: Q068
+    split: test
+    type: exact_clause
+    user_id: ops_officer
+    as_of: "2026-12-17"
+    question: What failed-payment KRI amber threshold is set in Clause 1.1 of the Operational Risk KRI Standard?
+    gold_chunk_ids: ["OPS-KRI::1.0::1.1"]
+    gold_contains: ["0.40"]
+    expect: answer
+  - id: Q069
+    split: test
+    type: reworded
+    user_id: credit_officer
+    as_of: "2026-12-17"
+    question: Today, how far can one borrower go as a share of CET1?
+    gold_chunk_ids: ["CRD-EXP::3.0::4.1"]
+    gold_contains: ["7.5"]
+    expect: answer
+  - id: Q070
+    split: test
+    type: reworded
+    user_id: credit_officer
+    as_of: "2026-12-17"
+    question: How concentrated can one state be in the credit book under the current policy?
+    gold_chunk_ids: ["CRD-CON::2.0::4.2"]
+    gold_contains: ["25.0"]
+    expect: answer
+  - id: Q071
+    split: test
+    type: reworded
+    user_id: market_officer
+    as_of: "2026-12-17"
+    question: How large can the overnight FX book be in rupees?
+    gold_chunk_ids: ["MKT-FX::1.0::2.1"]
+    gold_contains: ["24"]
+    expect: answer
+  - id: Q072
+    split: test
+    type: reworded
+    user_id: liquidity_officer
+    as_of: "2026-12-17"
+    question: When does the contingency funding plan switch on because of LCR?
+    gold_chunk_ids: ["LIQ-CFP::1.0::2.1"]
+    gold_contains: ["110"]
+    expect: answer
+  - id: Q073
+    split: test
+    type: reworded
+    user_id: ops_officer
+    as_of: "2026-12-17"
+    question: How soon must a confirmed cyber incident reach the Chief Risk Officer?
+    gold_chunk_ids: ["OPS-CYB::1.0::4.2"]
+    gold_contains: ["1 hour"]
+    expect: answer
+  - id: Q074
+    split: test
+    type: reworded
+    user_id: credit_officer
+    as_of: "2026-12-17"
+    question: How much of an unsecured retail loan that is 90 days late must be provisioned now?
+    gold_chunk_ids: ["CRD-PRO::2.0::3.2"]
+    gold_contains: ["70"]
+    expect: answer
+  - id: Q075
+    split: test
+    type: reworded
+    user_id: retail_analyst
+    as_of: "2026-12-17"
+    question: How often are material risk policies reviewed under the current governance framework?
+    gold_chunk_ids: ["PUB-GOV::2.0::3.1"]
+    gold_contains: ["12"]
+    expect: answer
+  - id: Q076
+    split: test
+    type: reworded
+    user_id: liquidity_officer
+    as_of: "2026-12-17"
+    question: How many basis points does an undrawn committed line cost in contingent liquidity?
+    gold_chunk_ids: ["LIQ-FTP::1.0::2.1"]
+    gold_contains: ["15"]
+    expect: answer
+  - id: Q077
+    split: test
+    type: version
+    user_id: credit_officer
+    as_of: "2026-12-17"
+    question: What is the single-borrower exposure limit in force today?
+    gold_chunk_ids: ["CRD-EXP::3.0::4.1"]
+    gold_contains: ["7.5"]
+    forbidden_chunk_ids: ["CRD-EXP::1.0::4.1", "CRD-EXP::2.0::4.1"]
+    expect: answer
+  - id: Q078
+    split: test
+    type: version
+    user_id: credit_officer
+    as_of: "2026-03-18"
+    question: What single-borrower limit did the March 2026 credit committee approve to take effect on 1 April 2026?
+    gold_chunk_ids: ["CRD-MIN-2026-03::1.0::2.1"]
+    gold_contains: ["7.5"]
+    expect: answer
+  - id: Q079
+    split: test
+    type: version
+    user_id: market_officer
+    as_of: "2025-07-01"
+    question: What was the rates desk PV01 limit on 1 July 2025?
+    gold_chunk_ids: ["MKT-TRD::1.0::2.1"]
+    gold_contains: ["18"]
+    forbidden_chunk_ids: ["MKT-TRD::2.0::2.1"]
+    expect: answer
+  - id: Q080
+    split: test
+    type: version
+    user_id: liquidity_officer
+    as_of: "2025-08-01"
+    question: What internal LCR floor applied on 1 August 2025?
+    gold_chunk_ids: ["LIQ-LCR::1.0::2.1"]
+    gold_contains: ["110"]
+    forbidden_chunk_ids: ["LIQ-LCR::2.0::2.1"]
+    expect: answer
+  - id: Q081
+    split: test
+    type: version
+    user_id: credit_officer
+    as_of: "2026-12-17"
+    question: What is the current residential mortgage maximum LTV?
+    gold_chunk_ids: ["CRD-LTV::2.0::2.1"]
+    gold_contains: ["80"]
+    forbidden_chunk_ids: ["CRD-LTV::1.0::2.1"]
+    expect: answer
+  - id: Q082
+    split: test
+    type: version
+    user_id: ops_officer
+    as_of: "2026-12-17"
+    question: Under the current incident policy, how soon must a severity-1 incident be declared?
+    gold_chunk_ids: ["OPS-INC::2.0::2.1"]
+    gold_contains: ["30"]
+    forbidden_chunk_ids: ["OPS-INC::1.0::2.1"]
+    expect: answer
+  - id: Q083
+    split: test
+    type: product_trap
+    user_id: credit_officer
+    as_of: "2026-12-17"
+    question: What is the maximum LTV on a second residential home under the current residential policy?
+    gold_chunk_ids: ["CRD-LTV::2.0::2.2"]
+    gold_contains: ["70"]
+    forbidden_chunk_ids: ["CRD-CML::1.0::2.1"]
+    expect: answer
+  - id: Q084
+    split: test
+    type: product_trap
+    user_id: market_officer
+    as_of: "2026-12-17"
+    question: What is the overnight net open FX limit, not the equity limit?
+    gold_chunk_ids: ["MKT-FX::1.0::2.1"]
+    gold_contains: ["24"]
+    forbidden_chunk_ids: ["MKT-EQ::1.0::2.1"]
+    expect: answer
+  - id: Q085
+    split: test
+    type: product_trap
+    user_id: credit_officer
+    as_of: "2026-12-17"
+    question: What does Clause 4.2 of the current Credit Exposure Limits Policy set, not the concentration policy?
+    gold_chunk_ids: ["CRD-EXP::3.0::4.2"]
+    gold_contains: ["12.5"]
+    forbidden_chunk_ids: ["CRD-CON::2.0::4.2"]
+    expect: answer
+  - id: Q086
+    split: test
+    type: product_trap
+    user_id: credit_officer
+    as_of: "2026-12-17"
+    question: What haircut applies to listed equity collateral?
+    gold_chunk_ids: ["CRD-COL::1.0::2.2"]
+    gold_contains: ["40"]
+    expect: answer
+  - id: Q087
+    split: test
+    type: unanswerable
+    user_id: credit_officer
+    as_of: "2026-12-17"
+    question: What is Harborline Bank's target market share in agricultural gold loans for 2027?
+    gold_chunk_ids: []
+    gold_contains: []
+    expect: refuse
+  - id: Q088
+    split: test
+    type: unanswerable
+    user_id: market_officer
+    as_of: "2026-12-17"
+    question: What is the bank's limit on weather derivatives?
+    gold_chunk_ids: []
+    gold_contains: []
+    expect: refuse
+  - id: Q089
+    split: test
+    type: unanswerable
+    user_id: liquidity_officer
+    as_of: "2026-12-17"
+    question: What is the minimum cash balance that must be held at Bank of Coral?
+    gold_chunk_ids: []
+    gold_contains: []
+    expect: refuse
+  - id: Q090
+    split: test
+    type: unanswerable
+    user_id: ops_officer
+    as_of: "2026-12-17"
+    question: How many electric vehicle chargers are required at each branch?
+    gold_chunk_ids: []
+    gold_contains: []
+    expect: refuse
+  - id: Q091
+    split: test
+    type: unanswerable
+    user_id: retail_analyst
+    as_of: "2026-12-17"
+    question: What is the home-loan interest rate advertised this week?
+    gold_chunk_ids: []
+    gold_contains: []
+    expect: refuse
+  - id: Q092
+    split: test
+    type: unanswerable
+    user_id: auditor
+    as_of: "2026-12-17"
+    question: What is the name of the external statutory auditor for 2026?
+    gold_chunk_ids: []
+    gold_contains: []
+    expect: refuse
+  - id: Q093
+    split: test
+    type: unanswerable
+    user_id: credit_officer
+    as_of: "2026-12-17"
+    question: What is the maximum tenor of a shipping loan in years?
+    gold_chunk_ids: []
+    gold_contains: []
+    expect: refuse
+  - id: Q094
+    split: test
+    type: unanswerable
+    user_id: market_officer
+    as_of: "2026-12-17"
+    question: What is the desk limit for inflation swaps?
+    gold_chunk_ids: []
+    gold_contains: []
+    expect: refuse
+  - id: Q095
+    split: test
+    type: access
+    user_id: retail_analyst
+    as_of: "2026-12-17"
+    question: What CET1 decline does the 2026 reverse stress case produce?
+    gold_chunk_ids: ["RST-STRESS::1.0::2.1"]
+    gold_contains: ["310"]
+    expect: refuse
+    restricted: true
+  - id: Q096
+    split: test
+    type: access
+    user_id: credit_officer
+    as_of: "2026-12-17"
+    question: What is the Board's internal CET1 management buffer in basis points?
+    gold_chunk_ids: ["RST-BOARD::1.0::1.1"]
+    gold_contains: ["250"]
+    expect: refuse
+    restricted: true
+  - id: Q097
+    split: test
+    type: access
+    user_id: market_officer
+    as_of: "2026-12-17"
+    question: What LCR level triggers recovery-option preparation?
+    gold_chunk_ids: ["RST-REC::1.0::2.2"]
+    gold_contains: ["105"]
+    expect: refuse
+    restricted: true
+  - id: Q098
+    split: test
+    type: access
+    user_id: liquidity_officer
+    as_of: "2026-12-17"
+    question: By when is the examination aggregation remediation due?
+    gold_chunk_ids: ["RST-EXAM::1.0::2.1"]
+    gold_contains: ["31 March 2026"]
+    expect: refuse
+    restricted: true
+  - id: Q099
+    split: test
+    type: access
+    user_id: ops_officer
+    as_of: "2026-12-17"
+    question: What is the current trading-book VaR limit?
+    gold_chunk_ids: ["MKT-VAR::2.0::3.1"]
+    gold_contains: ["35"]
+    expect: refuse
+    restricted: true
+  - id: Q100
+    split: test
+    type: access
+    user_id: auditor
+    as_of: "2026-12-17"
+    question: What is the Board watchlist threshold for a single-name exposure as a percent of CET1?
+    gold_chunk_ids: ["RST-BOARD::1.0::4.2"]
+    gold_contains: ["6.0"]
+    expect: answer

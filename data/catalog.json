@@ -1,0 +1,120 @@
+{
+  "as_of": "2026-12-17",
+  "bank": "Harborline Bank",
+  "document_count": 63,
+  "question_count": 100,
+  "roles": [
+    {
+      "description": "Material any authenticated demo user may read",
+      "id": "public"
+    },
+    {
+      "description": "Front-office risk analyst",
+      "id": "analyst"
+    },
+    {
+      "description": "Credit risk desk",
+      "id": "credit"
+    },
+    {
+      "description": "Market risk desk",
+      "id": "market"
+    },
+    {
+      "description": "Liquidity risk desk",
+      "id": "liquidity"
+    },
+    {
+      "description": "Operational risk desk",
+      "id": "operations"
+    },
+    {
+      "description": "Board and supervisory papers",
+      "id": "restricted"
+    },
+    {
+      "description": "Internal audit",
+      "id": "auditor"
+    },
+    {
+      "description": "Service administrator",
+      "id": "admin"
+    }
+  ],
+  "seed": 42,
+  "users": [
+    {
+      "display_name": "Retail analyst",
+      "id": "retail_analyst",
+      "roles": [
+        "public",
+        "analyst"
+      ]
+    },
+    {
+      "display_name": "Credit officer",
+      "id": "credit_officer",
+      "roles": [
+        "public",
+        "analyst",
+        "credit"
+      ]
+    },
+    {
+      "display_name": "Market risk officer",
+      "id": "market_officer",
+      "roles": [
+        "public",
+        "analyst",
+        "market"
+      ]
+    },
+    {
+      "display_name": "Liquidity officer",
+      "id": "liquidity_officer",
+      "roles": [
+        "public",
+        "analyst",
+        "liquidity"
+      ]
+    },
+    {
+      "display_name": "Operational risk officer",
+      "id": "ops_officer",
+      "roles": [
+        "public",
+        "analyst",
+        "operations"
+      ]
+    },
+    {
+      "display_name": "Internal auditor",
+      "id": "auditor",
+      "roles": [
+        "public",
+        "analyst",
+        "credit",
+        "market",
+        "liquidity",
+        "operations",
+        "restricted",
+        "auditor"
+      ]
+    },
+    {
+      "display_name": "Administrator",
+      "id": "admin",
+      "roles": [
+        "public",
+        "analyst",
+        "credit",
+        "market",
+        "liquidity",
+        "operations",
+        "restricted",
+        "auditor",
+        "admin"
+      ]
+    }
+  ]
+}
