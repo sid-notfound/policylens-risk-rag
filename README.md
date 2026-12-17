@@ -26,7 +26,14 @@ Hybrid search did **not** beat BM25 on recall@5 (both 0.986). Hybrid did beat ve
 | Max RSS without rerank | 346.5 MB |
 | Search p50 / p95 without rerank | 16.0 ms / 20.5 ms (`hybrid_rerank` method name, reranker disabled) |
 
-Answer quality on the 40-question test set was **not measured**. [`results/answer_eval.json`](results/answer_eval.json) records that `OPENROUTER_API_KEY` was not set. Free OpenRouter models allow 50 requests a day without purchased credits.
+Answer quality was measured on the 40-question test set with Gemini `gemini-3.5-flash-lite`. Full file: [`results/answer_eval.json`](results/answer_eval.json).
+
+| Check | Result |
+| --- | --- |
+| Correct citations | 27 / 27 |
+| Correct refusals | 13 / 13 |
+
+A citation counts as correct when the answer is released, cites a gold chunk, and contains the gold number or phrase. A refusal counts as correct when the service refuses an unanswerable or inaccessible question. These scores are on synthetic text.
 
 Corpus size, from [`results/corpus_stats.json`](results/corpus_stats.json): 63 Markdown documents, 399 chunks, 100 questions (60 tune, 40 test), seed 42.
 
@@ -34,7 +41,7 @@ Corpus size, from [`results/corpus_stats.json`](results/corpus_stats.json): 63 M
 
 Local demo: `docker compose up`, then open [http://localhost:8000](http://localhost:8000).
 
-A public host is not attached yet. [`render.yaml`](render.yaml) is ready for Render’s free web service, with reranking turned off because this process used 433.5 MB with the reranker loaded. Put `OPENROUTER_API_KEY` in the host settings. Questions are limited per visitor.
+A public host is not attached yet. [`render.yaml`](render.yaml) is ready for Render’s free web service, with reranking turned off because this process used 433.5 MB with the reranker loaded. Put `GEMINI_API_KEY` in the host settings. Questions are limited per visitor.
 
 Without a key, `/ask` still retrieves passages and refuses to invent a generated answer.
 
@@ -48,7 +55,13 @@ Measured retrieval in [`results/example_retrieval.json`](results/example_retriev
 
 > Clause 4.1 of Credit Exposure Limits Policy version 3.0: the single-borrower exposure limit is 7.5 percent of Common Equity Tier 1 capital.
 
-The date filter keeps version 3.0 and drops versions 1.0 (8.0 percent) and 2.0 (10.0 percent). Rank 2 in that run was a November 2025 committee minute that records the *then* 10.0 percent limit. That minute is a current document, so the date filter does not hide it. A generated answer must still cite the current clause, and the citation check rejects a number that is not in the cited passage.
+The date filter keeps version 3.0 and drops versions 1.0 (8.0 percent) and 2.0 (10.0 percent). Rank 2 in that run was a November 2025 committee minute that records the *then* 10.0 percent limit. That minute is a current document, so the date filter does not hide it.
+
+Measured generated answer in [`results/example_answer.json`](results/example_answer.json), using `gemini-3.5-flash-lite`:
+
+> The single-borrower exposure limit is currently 7.5 percent of Common Equity Tier 1 capital.
+
+That answer cited `CRD-EXP::3.0::4.1`. The citation check passed.
 
 ## Architecture
 
@@ -60,7 +73,7 @@ flowchart LR
   B --> RRF[Reciprocal rank fusion]
   V --> RRF
   RRF --> RR[Rerank top 20]
-  RR --> LLM[OpenRouter cited claims]
+  RR --> LLM[Gemini cited claims]
   LLM --> C[Citation and number checks]
   C --> A[Answer or refusal]
 ```
@@ -71,7 +84,7 @@ flowchart LR
 docker compose up --build
 ```
 
-Then open [http://localhost:8000](http://localhost:8000). If port 8000 is already taken, run `HOST_PORT=8010 docker compose up --build` and open that port. Copy [`.env.example`](.env.example) to `.env` and set `OPENROUTER_API_KEY` if you want generated answers. The default compose file keeps reranking on.
+Then open [http://localhost:8000](http://localhost:8000). If port 8000 is already taken, run `HOST_PORT=8010 docker compose up --build` and open that port. Copy [`.env.example`](.env.example) to `.env` and set `GEMINI_API_KEY` if you want generated answers. The default compose file keeps reranking on.
 
 Local Python:
 
@@ -107,14 +120,14 @@ Health: `GET /health`.
 - BM25 (`rank_bm25`) catches exact clause numbers and limit names. Vectors use FastEmbed `BAAI/bge-small-en-v1.5` in Qdrant local mode.
 - Reciprocal rank fusion is implemented in [`policylens/fusion.py`](policylens/fusion.py). It uses ranks, because BM25 scores and cosine scores are not on the same scale.
 - The top 20 fused hits are reranked with FastEmbed `Xenova/ms-marco-MiniLM-L-6-v2`. Set `ENABLE_RERANK=false` on a small host.
-- The top 5 passages go to OpenRouter model `z-ai/glm-5.3:free`, which listed structured JSON output on 16 December 2026.
-- A claim is released only if its `chunk_id` was retrieved and every number in the claim appears in that passage. Otherwise the service refuses.
+- The top 5 passages go to Gemini `gemini-3.5-flash-lite` through `generateContent` with a JSON schema. OpenRouter remains available if only `OPENROUTER_API_KEY` is set.
+- A claim is released only if its `chunk_id` was retrieved and every number in the claim appears in that passage or in the chunk title, heading, version, effective date or chunk id. Numbers that already appear in the question, such as a requested date, are not required again. Otherwise the service refuses.
 - SQLite stores documents, chunks, users and query logs.
 
 ## Limitations
 
 - All scores are on synthetic text. Real policies are longer, messier and less consistent.
-- Answer citation and refusal rates are unmeasured until an OpenRouter key is used on the 40 test questions.
+- Answer scores used one Gemini model on synthetic questions. A different model or real policies can score lower.
 - The citation check can be fooled if a wrong claim uses only numbers that also appear in the cited passage, or if a quote is copied from the right passage but the claim misreads it.
 - Historical minutes can still retrieve an old limit, because the minute itself is not superseded.
 - PDF ingest, sign-up and model training are out of scope.
@@ -125,17 +138,19 @@ Health: `GET /health`.
 ```bash
 pytest -q
 python scripts/evaluate.py
+python scripts/evaluate.py --answers-only
 ```
 
 CI runs generation, a seed check and pytest on every push.
 
 ## Resume lines
 
-Use only the measured search numbers above:
+Use only the measured numbers above:
 
 - Built a hybrid search service in FastAPI over 63 synthetic risk documents. Vector recall@5 was 0.973; hybrid recall@5 was 0.986; hybrid with reranking recall@5 was 1.000.
 - Added version-aware, role-based filtering. The date filter cut stale or future passages in the top 5 from 45 to 0 on 18 version questions. Restricted passages leaked: 0.
-- Correct-refusal rate on unanswerable questions is not filled in, because answer evaluation did not run.
+- Measured 13 / 13 correct refusals on the 40-question test set, including unanswerable and access-violation questions.
+- Measured 27 / 27 correct citations on that same test set with Gemini `gemini-3.5-flash-lite`.
 
 ## License
 

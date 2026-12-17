@@ -1,0 +1,82 @@
+[
+  {
+    "user_id": "credit_officer",
+    "as_of": "2026-12-17",
+    "question": "What is the single-borrower exposure limit today?",
+    "status": "answered",
+    "answer": "The single-borrower exposure limit is 7.5 percent of Common Equity Tier 1 capital.",
+    "reason": "",
+    "model": "gemini-3.5-flash-lite",
+    "cited": [
+      "CRD-EXP::3.0::4.1"
+    ],
+    "top": [
+      "CRD-EXP::3.0::4.1",
+      "CRD-MIN-2025-11::1.0::2.1",
+      "CRD-EXP::3.0::5.1",
+      "CRD-MIN-2026-03::1.0::2.1",
+      "PUB-GLS::3.0::1.2"
+    ],
+    "flag": null,
+    "citation_ok": true
+  },
+  {
+    "user_id": "credit_officer",
+    "as_of": "2026-12-17",
+    "question": "What is Harborline Bank's bitcoin custody fee?",
+    "status": "refused",
+    "answer": null,
+    "reason": "The provided passages do not contain information regarding Harborline Bank's bitcoin custody fee.",
+    "model": "gemini-3.5-flash-lite",
+    "cited": [],
+    "top": [
+      "CRD-EXP::3.0::1.1",
+      "CRD-RET::1.0::h-retail-unsecured-credit-policy",
+      "PUB-CMP::1.0::2.1",
+      "CRD-INC-2025-08::1.0::h-credit-limit-breach-incident-august-2025",
+      "CRD-COL::1.0::h-collateral-valuation-policy"
+    ],
+    "flag": null,
+    "citation_ok": true
+  },
+  {
+    "user_id": "retail_analyst",
+    "as_of": "2026-12-17",
+    "question": "What is the Board watchlist threshold for a single-name exposure as a percent of CET1?",
+    "status": "refused",
+    "answer": null,
+    "reason": "The provided passages do not contain information about the Board watchlist threshold for a single-name exposure as a percent of CET1.",
+    "model": "gemini-3.5-flash-lite",
+    "cited": [],
+    "top": [
+      "PUB-GLS::3.0::1.1",
+      "PUB-GLS::3.0::1.2",
+      "PUB-MIN-2026-02::1.0::2.1",
+      "PUB-MIN-2026-02::1.0::h-section-1",
+      "PUB-MIN-2026-02::1.0::h-section-2"
+    ],
+    "flag": null,
+    "citation_ok": true
+  },
+  {
+    "user_id": "credit_officer",
+    "as_of": "2025-08-15",
+    "question": "What was the single-borrower exposure limit on 15 August 2025?",
+    "status": "answered",
+    "answer": "On 15 August 2025, the single-borrower exposure limit was 10.0 percent of Common Equity Tier 1 capital.",
+    "reason": "",
+    "model": "gemini-3.5-flash-lite",
+    "cited": [
+      "CRD-EXP::2.0::4.1"
+    ],
+    "top": [
+      "CRD-EXP::2.0::4.1",
+      "CRD-EXP::2.0::4.3",
+      "CRD-EXP::2.0::4.2",
+      "CRD-EXP::2.0::h-credit-exposure-limits-policy",
+      "CRD-EXP::2.0::h-section-1"
+    ],
+    "flag": null,
+    "citation_ok": true
+  }
+]

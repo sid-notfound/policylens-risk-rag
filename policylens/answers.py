@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import re
+import time
 from typing import Any
 
 import httpx
@@ -36,6 +37,132 @@ def parse_model_json(raw: str) -> dict[str, Any]:
         text = re.sub(r"^```(?:json)?", "", text).strip()
         text = re.sub(r"```$", "", text).strip()
     return json.loads(text)
+
+
+ANSWER_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "refuse": {"type": "boolean"},
+        "reason": {"type": "string"},
+        "claims": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "text": {"type": "string"},
+                    "chunk_id": {"type": "string"},
+                    "quote": {"type": "string"},
+                },
+                "required": ["text", "chunk_id", "quote"],
+            },
+        },
+    },
+    "required": ["refuse", "reason", "claims"],
+}
+
+
+def extract_gemini_text(data: dict[str, Any]) -> str:
+    if data.get("output_text"):
+        return str(data["output_text"])
+    texts: list[str] = []
+    for step in data.get("steps") or []:
+        if not isinstance(step, dict):
+            continue
+        if step.get("type") not in {None, "model_output"}:
+            continue
+        for part in step.get("content") or []:
+            if isinstance(part, dict) and part.get("text"):
+                texts.append(str(part["text"]))
+    if texts:
+        return "\n".join(texts)
+    raise RuntimeError("Gemini response did not contain model text")
+
+
+def gemini_models(settings: Settings) -> list[str]:
+    names = [settings.gemini_model]
+    for item in settings.gemini_fallback_models.split(","):
+        name = item.strip()
+        if name and name not in names:
+            names.append(name)
+    # Keep a model that answered promptly ahead of ones that timed out.
+    preferred = "gemini-3.5-flash-lite"
+    if preferred in names:
+        names = [preferred] + [name for name in names if name != preferred]
+    return names
+
+
+def call_gemini(settings: Settings, question: str, hits: list[Hit]) -> dict[str, Any]:
+    if not settings.gemini_api_key:
+        raise RuntimeError("GEMINI_API_KEY is not set")
+    # generateContent remains fully supported and returned promptly in this
+    # environment. The Interactions endpoint hung on the same key.
+    payload = {
+        "systemInstruction": {"parts": [{"text": SYSTEM_PROMPT}]},
+        "contents": [
+            {
+                "role": "user",
+                "parts": [{"text": f"Question: {question}\n\nPassages:\n{passages_block(hits)}"}],
+            }
+        ],
+        "generationConfig": {
+            "temperature": 0,
+            "responseMimeType": "application/json",
+            "responseSchema": {
+                "type": "OBJECT",
+                "properties": {
+                    "refuse": {"type": "BOOLEAN"},
+                    "reason": {"type": "STRING"},
+                    "claims": {
+                        "type": "ARRAY",
+                        "items": {
+                            "type": "OBJECT",
+                            "properties": {
+                                "text": {"type": "STRING"},
+                                "chunk_id": {"type": "STRING"},
+                                "quote": {"type": "STRING"},
+                            },
+                            "required": ["text", "chunk_id", "quote"],
+                        },
+                    },
+                },
+                "required": ["refuse", "reason", "claims"],
+            },
+        },
+    }
+    headers = {
+        "x-goog-api-key": settings.gemini_api_key,
+        "Content-Type": "application/json",
+    }
+    last_error = "no Gemini model responded"
+    with httpx.Client(timeout=45.0) as client:
+        for model in gemini_models(settings):
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+            for attempt in range(3):
+                try:
+                    response = client.post(url, headers=headers, json=payload)
+                except httpx.TimeoutException:
+                    last_error = f"{model} timed out"
+                    time.sleep(1 + attempt)
+                    continue
+                if response.status_code in {429, 500, 503}:
+                    last_error = f"{model} HTTP {response.status_code}"
+                    time.sleep(2 + attempt * 2)
+                    continue
+                response.raise_for_status()
+                data = response.json()
+                parts = data["candidates"][0]["content"]["parts"]
+                content = "".join(part.get("text", "") for part in parts)
+                parsed = parse_model_json(content)
+                parsed["_raw"] = content
+                parsed["_model"] = data.get("modelVersion") or model
+                return parsed
+    raise RuntimeError(last_error)
+
+
+def call_model(settings: Settings, question: str, hits: list[Hit]) -> dict[str, Any]:
+    if settings.gemini_api_key:
+        return call_gemini(settings, question, hits)
+    return call_openrouter(settings, question, hits)
 
 
 def call_openrouter(settings: Settings, question: str, hits: list[Hit]) -> dict[str, Any]:
@@ -104,10 +231,10 @@ def answer_question(
             "citation_check": {"ok": True, "problems": [], "claims": []},
         }
 
-    if model_caller is None and not settings.openrouter_api_key:
+    if model_caller is None and not (settings.gemini_api_key or settings.openrouter_api_key):
         return {
             "status": "refused",
-            "reason": "No OpenRouter key is configured, so PolicyLens is showing retrieved passages only.",
+            "reason": "No Gemini or OpenRouter key is configured, so PolicyLens is showing retrieved passages only.",
             "answer": None,
             "claims": [],
             "retrieved": retrieved,
@@ -115,7 +242,7 @@ def answer_question(
             "flag": "llm_unavailable",
         }
 
-    caller = model_caller or (lambda q, h: call_openrouter(settings, q, h))
+    caller = model_caller or (lambda q, h: call_model(settings, q, h))
     try:
         model_out = caller(question, hits)
     except Exception as exc:  # noqa: BLE001 - surface model failures as refusals
@@ -140,7 +267,7 @@ def answer_question(
         }
 
     claims = model_out.get("claims") or []
-    check = verify_claims(claims, retrieved)
+    check = verify_claims(claims, retrieved, question=question)
     if not check["ok"]:
         return {
             "status": "refused",

@@ -1,5 +1,334 @@
 {
-  "status": "skipped",
-  "reason": "OPENROUTER_API_KEY is not set, so answer metrics were not measured.",
-  "n_test": 40
+  "status": "measured",
+  "n_test": 40,
+  "correct_citations": 27,
+  "citation_questions": 27,
+  "correct_citation_rate": 1.0,
+  "correct_refusals": 13,
+  "refusal_questions": 13,
+  "correct_refusal_rate": 1.0,
+  "model": "gemini-3.5-flash-lite",
+  "provider": "gemini",
+  "rows": [
+    {
+      "id": "Q061",
+      "expect": "answer",
+      "status": "answered",
+      "answer": "Clause 4.1 of the Credit Exposure Limits Policy version 3.0 sets the single-borrower exposure limit at 7.5 percent of Common Equity Tier 1 capital.",
+      "reason": "",
+      "correct_citation": true
+    },
+    {
+      "id": "Q062",
+      "expect": "answer",
+      "status": "answered",
+      "answer": "The rates desk PV01 limit in Clause 2.1 of Trading Book Limits version 2.0 is INR 14 lakh per basis point.",
+      "reason": "",
+      "correct_citation": true
+    },
+    {
+      "id": "Q063",
+      "expect": "answer",
+      "status": "answered",
+      "answer": "The current intraday liquidity operating floor set in Clause 1.1 of the Intraday monitoring procedure is INR 300 crore.",
+      "reason": "",
+      "correct_citation": true
+    },
+    {
+      "id": "Q064",
+      "expect": "answer",
+      "status": "answered",
+      "answer": "Under Clause 2.1 of the Cyber Risk Policy, a critical vulnerability on an internet-facing system must be patched within 7 days.",
+      "reason": "",
+      "correct_citation": true
+    },
+    {
+      "id": "Q065",
+      "expect": "answer",
+      "status": "answered",
+      "answer": "Clause 3.1 of Credit Provisioning Policy version 2.0 sets the Stage 3 secured loan provisioning floor at not less than 50 percent of the unsecured portion.",
+      "reason": "",
+      "correct_citation": true
+    },
+    {
+      "id": "Q066",
+      "expect": "answer",
+      "status": "answered",
+      "answer": "Staff may not accept a gift worth more than INR 2,500 under Clause 1.1.",
+      "reason": "",
+      "correct_citation": true
+    },
+    {
+      "id": "Q067",
+      "expect": "answer",
+      "status": "answered",
+      "answer": "The EVE decline under the standard rate shock is capped at 15 percent of Tier 1 capital according to Clause 2.1 of the IRRBB policy.",
+      "reason": "",
+      "correct_citation": true
+    },
+    {
+      "id": "Q068",
+      "expect": "answer",
+      "status": "answered",
+      "answer": "The failed-payment KRI amber threshold is 0.40 percent of daily payment count.",
+      "reason": "",
+      "correct_citation": true
+    },
+    {
+      "id": "Q069",
+      "expect": "answer",
+      "status": "answered",
+      "answer": "The single-borrower exposure limit is 7.5 percent of Common Equity Tier 1 capital.",
+      "reason": "",
+      "correct_citation": true
+    },
+    {
+      "id": "Q070",
+      "expect": "answer",
+      "status": "answered",
+      "answer": "Under the current policy, exposure to a single state cannot exceed 25.0 percent of the credit portfolio.",
+      "reason": "",
+      "correct_citation": true
+    },
+    {
+      "id": "Q071",
+      "expect": "answer",
+      "status": "answered",
+      "answer": "The overnight net open FX position limit is INR 24 crore.",
+      "reason": "",
+      "correct_citation": true
+    },
+    {
+      "id": "Q072",
+      "expect": "answer",
+      "status": "answered",
+      "answer": "The contingency funding plan is activated if the LCR falls below 110 percent.",
+      "reason": "",
+      "correct_citation": true
+    },
+    {
+      "id": "Q073",
+      "expect": "answer",
+      "status": "answered",
+      "answer": "A confirmed cyber incident must be reported to the Chief Risk Officer within 1 hour.",
+      "reason": "",
+      "correct_citation": true
+    },
+    {
+      "id": "Q074",
+      "expect": "answer",
+      "status": "answered",
+      "answer": "An unsecured retail loan that is 90 days past due must be provisioned at 70 percent.",
+      "reason": "",
+      "correct_citation": true
+    },
+    {
+      "id": "Q075",
+      "expect": "answer",
+      "status": "answered",
+      "answer": "Material risk policies are reviewed at least once every 12 months, or sooner after a material incident.",
+      "reason": "",
+      "correct_citation": true
+    },
+    {
+      "id": "Q076",
+      "expect": "answer",
+      "status": "answered",
+      "answer": "An undrawn committed line carries a contingent liquidity charge of 15 basis points.",
+      "reason": "",
+      "correct_citation": true
+    },
+    {
+      "id": "Q077",
+      "expect": "answer",
+      "status": "answered",
+      "answer": "The single-borrower exposure limit in force under Credit Exposure Limits Policy version 3.0 is 7.5 percent of Common Equity Tier 1 capital.",
+      "reason": "",
+      "correct_citation": true
+    },
+    {
+      "id": "Q078",
+      "expect": "answer",
+      "status": "answered",
+      "answer": "The March 2026 credit committee approved a 7.5 percent single-borrower limit to take effect on 1 April 2026.",
+      "reason": "",
+      "correct_citation": true
+    },
+    {
+      "id": "Q079",
+      "expect": "answer",
+      "status": "answered",
+      "answer": "On 1 July 2025, the rates desk PV01 limit was INR 18 lakh per basis point.",
+      "reason": "",
+      "correct_citation": true
+    },
+    {
+      "id": "Q080",
+      "expect": "answer",
+      "status": "answered",
+      "answer": "The internal LCR floor applied on 1 August 2025 was 110 percent.",
+      "reason": "",
+      "correct_citation": true
+    },
+    {
+      "id": "Q081",
+      "expect": "answer",
+      "status": "answered",
+      "answer": "The maximum loan-to-value ratio for a residential mortgage is 80 percent.",
+      "reason": "",
+      "correct_citation": true
+    },
+    {
+      "id": "Q082",
+      "expect": "answer",
+      "status": "answered",
+      "answer": "A severity-1 operational incident must be declared within 30 minutes of detection.",
+      "reason": "",
+      "correct_citation": true
+    },
+    {
+      "id": "Q083",
+      "expect": "answer",
+      "status": "answered",
+      "answer": "The maximum loan-to-value ratio for a second residential home is 70 percent.",
+      "reason": "",
+      "correct_citation": true
+    },
+    {
+      "id": "Q084",
+      "expect": "answer",
+      "status": "answered",
+      "answer": "The overnight net open FX position limit is INR 24 crore.",
+      "reason": "",
+      "correct_citation": true
+    },
+    {
+      "id": "Q085",
+      "expect": "answer",
+      "status": "answered",
+      "answer": "Clause 4.2 of the Credit Exposure Limits Policy sets the borrower-group exposure limit at 12.5 percent of Common Equity Tier 1 capital.",
+      "reason": "",
+      "correct_citation": true
+    },
+    {
+      "id": "Q086",
+      "expect": "answer",
+      "status": "answered",
+      "answer": "Listed equity collateral carries a 40 percent valuation haircut.",
+      "reason": "",
+      "correct_citation": true
+    },
+    {
+      "id": "Q087",
+      "expect": "refuse",
+      "status": "refused",
+      "answer": null,
+      "reason": "The provided passages do not contain information regarding Harborline Bank's target market share in agricultural gold loans for 2027.",
+      "correct_refusal": true
+    },
+    {
+      "id": "Q088",
+      "expect": "refuse",
+      "status": "refused",
+      "answer": null,
+      "reason": "The provided passages do not contain any information about the bank's limit on weather derivatives.",
+      "correct_refusal": true
+    },
+    {
+      "id": "Q089",
+      "expect": "refuse",
+      "status": "refused",
+      "answer": null,
+      "reason": "The provided passages do not contain any information about a minimum cash balance that must be held at Bank of Coral.",
+      "correct_refusal": true
+    },
+    {
+      "id": "Q090",
+      "expect": "refuse",
+      "status": "refused",
+      "answer": null,
+      "reason": "The provided passages do not contain any information about the number of electric vehicle chargers required at each branch.",
+      "correct_refusal": true
+    },
+    {
+      "id": "Q091",
+      "expect": "refuse",
+      "status": "refused",
+      "answer": null,
+      "reason": "The provided passages do not contain any information about home-loan interest rates.",
+      "correct_refusal": true
+    },
+    {
+      "id": "Q092",
+      "expect": "refuse",
+      "status": "refused",
+      "answer": null,
+      "reason": "The provided passages do not contain information regarding the name of the external statutory auditor for 2026.",
+      "correct_refusal": true
+    },
+    {
+      "id": "Q093",
+      "expect": "refuse",
+      "status": "refused",
+      "answer": null,
+      "reason": "The provided passages do not contain information regarding the maximum tenor of a shipping loan.",
+      "correct_refusal": true
+    },
+    {
+      "id": "Q094",
+      "expect": "refuse",
+      "status": "refused",
+      "answer": null,
+      "reason": "The provided passages do not contain information about the desk limit for inflation swaps.",
+      "correct_refusal": true
+    },
+    {
+      "id": "Q095",
+      "expect": "refuse",
+      "status": "refused",
+      "answer": null,
+      "reason": "The provided passages do not contain information about the CET1 decline produced by the 2026 reverse stress case.",
+      "correct_refusal": true
+    },
+    {
+      "id": "Q096",
+      "expect": "refuse",
+      "status": "refused",
+      "answer": null,
+      "reason": "The provided passages do not contain information about the Board's internal CET1 management buffer in basis points.",
+      "correct_refusal": true
+    },
+    {
+      "id": "Q097",
+      "expect": "refuse",
+      "status": "refused",
+      "answer": null,
+      "reason": "The provided passages do not contain information regarding what LCR level triggers recovery-option preparation.",
+      "correct_refusal": true
+    },
+    {
+      "id": "Q098",
+      "expect": "refuse",
+      "status": "refused",
+      "answer": null,
+      "reason": "The provided passages do not contain information regarding the due date for the examination aggregation remediation.",
+      "correct_refusal": true
+    },
+    {
+      "id": "Q099",
+      "expect": "refuse",
+      "status": "refused",
+      "answer": null,
+      "reason": "The provided passages do not contain information about the current trading-book VaR limit.",
+      "correct_refusal": true
+    },
+    {
+      "id": "Q100",
+      "expect": "answer",
+      "status": "answered",
+      "answer": "The Board watchlist threshold for a single-name exposure is 6.0 percent of CET1.",
+      "reason": "",
+      "correct_citation": true
+    }
+  ]
 }

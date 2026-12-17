@@ -1,0 +1,39 @@
+{
+  "question": "What is the single-borrower exposure limit today?",
+  "user_id": "credit_officer",
+  "as_of": "2026-12-17",
+  "status": "answered",
+  "answer": "The single-borrower exposure limit is currently 7.5 percent of Common Equity Tier 1 capital.",
+  "reason": "",
+  "model": "gemini-3.5-flash-lite",
+  "claims": [
+    {
+      "chunk_id": "CRD-EXP::3.0::4.1",
+      "text": "The single-borrower exposure limit is currently 7.5 percent of Common Equity Tier 1 capital.",
+      "quote": "The single-borrower exposure limit is 7.5 percent of Common Equity Tier 1 capital.",
+      "ok": true,
+      "issues": []
+    }
+  ],
+  "citation_check": {
+    "ok": true,
+    "problems": [],
+    "claims": [
+      {
+        "chunk_id": "CRD-EXP::3.0::4.1",
+        "text": "The single-borrower exposure limit is currently 7.5 percent of Common Equity Tier 1 capital.",
+        "quote": "The single-borrower exposure limit is 7.5 percent of Common Equity Tier 1 capital.",
+        "ok": true,
+        "issues": []
+      }
+    ]
+  },
+  "retrieved_ids": [
+    "CRD-EXP::3.0::4.1",
+    "CRD-MIN-2025-11::1.0::2.1",
+    "CRD-EXP::3.0::5.1",
+    "CRD-MIN-2026-03::1.0::2.1",
+    "PUB-GLS::3.0::1.2"
+  ],
+  "latency_ms": 4013.246541027911
+}

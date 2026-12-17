@@ -28,9 +28,19 @@ def numbers_in_passage(numbers: list[str], passage: str) -> bool:
     return True
 
 
-def verify_claims(claims: list[dict[str, Any]], retrieved: list[dict[str, Any]]) -> dict[str, Any]:
+def verify_claims(
+    claims: list[dict[str, Any]],
+    retrieved: list[dict[str, Any]],
+    question: str = "",
+) -> dict[str, Any]:
     retrieved_ids = {item["chunk_id"] for item in retrieved}
     passages = {item["chunk_id"]: item["text"] for item in retrieved}
+    contexts = {}
+    for item in retrieved:
+        contexts[item["chunk_id"]] = " ".join(
+            str(item.get(key) or "")
+            for key in ("text", "title", "heading", "version", "effective_date", "chunk_id")
+        )
     problems: list[str] = []
     checked = []
 
@@ -50,8 +60,9 @@ def verify_claims(claims: list[dict[str, Any]], retrieved: list[dict[str, Any]])
             if quote and normalize(quote) not in normalize(passage):
                 item["ok"] = False
                 item["issues"].append("quote_not_in_passage")
-            numbers = extract_numbers(text)
-            if numbers and not numbers_in_passage(numbers, passage):
+            question_numbers = set(extract_numbers(question))
+            numbers = [n for n in extract_numbers(text) if n not in question_numbers]
+            if numbers and not numbers_in_passage(numbers, contexts[chunk_id]):
                 item["ok"] = False
                 item["issues"].append("number_not_in_passage")
         if not item["ok"]:

@@ -13,7 +13,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from policylens.answers import answer_question
-from policylens.config import get_settings
+from policylens.config import active_model_name, get_settings, llm_configured
 from policylens.db import connect, counts, get_user, init_db, list_users, log_query
 from policylens.filters import parse_as_of
 from policylens.ingest import ingest
@@ -100,8 +100,8 @@ def health() -> dict[str, Any]:
         "documents": stats["documents"],
         "chunks": stats["chunks"],
         "rerank": STATE.settings.enable_rerank,
-        "model": STATE.settings.openrouter_model,
-        "has_llm_key": bool(STATE.settings.openrouter_api_key),
+        "model": active_model_name(STATE.settings),
+        "has_llm_key": llm_configured(STATE.settings),
     }
 
 

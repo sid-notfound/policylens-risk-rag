@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Measure search quality, version filtering, access leaks, latency and answers.
 
-Search scores need no model calls. Answer scores call the configured model
-when OPENROUTER_API_KEY is set. Every number written here is measured.
+Search scores need no model calls. Answer scores call Gemini when
+GEMINI_API_KEY is set, or OpenRouter when only OPENROUTER_API_KEY is set.
+Every number written here is measured.
 """
 
 from __future__ import annotations
@@ -155,10 +156,10 @@ def evaluate_search(index: SearchIndex, questions: list[dict], users: dict) -> d
 
 def evaluate_answers(index: SearchIndex, questions: list[dict], users: dict, settings) -> dict:
     test_qs = [q for q in questions if q["split"] == "test"]
-    if not settings.openrouter_api_key:
+    if not (settings.gemini_api_key or settings.openrouter_api_key):
         return {
             "status": "skipped",
-            "reason": "OPENROUTER_API_KEY is not set, so answer metrics were not measured.",
+            "reason": "No Gemini or OpenRouter key is set, so answer metrics were not measured.",
             "n_test": len(test_qs),
         }
 
@@ -203,7 +204,7 @@ def evaluate_answers(index: SearchIndex, questions: list[dict], users: dict, set
             if good:
                 refusal_ok += 1
         rows.append(row)
-        time.sleep(3.2)  # stay under 20 requests/minute on free models
+        time.sleep(1.2)
 
     return {
         "status": "measured",
@@ -214,7 +215,8 @@ def evaluate_answers(index: SearchIndex, questions: list[dict], users: dict, set
         "correct_refusals": refusal_ok,
         "refusal_questions": refusal_total,
         "correct_refusal_rate": refusal_ok / refusal_total if refusal_total else None,
-        "model": settings.openrouter_model,
+        "model": settings.gemini_model if settings.gemini_api_key else settings.openrouter_model,
+        "provider": "gemini" if settings.gemini_api_key else "openrouter",
         "rows": rows,
     }
 
@@ -270,6 +272,7 @@ def write_markdown(search: dict, answers: dict, path: Path) -> None:
 
 
 def main() -> None:
+    answers_only = "--answers-only" in sys.argv
     settings = get_settings()
     questions = load_questions()
     catalog = json.loads((ROOT / "data" / "catalog.json").read_text(encoding="utf-8"))
@@ -278,15 +281,17 @@ def main() -> None:
     index = SearchIndex(settings)
     ingest(settings, index)
 
-    search = evaluate_search(index, questions, users)
-    answers = evaluate_answers(index, questions, users, settings)
-
     out = ROOT / "results"
     out.mkdir(exist_ok=True)
-    (out / "search_eval.json").write_text(json.dumps(search, indent=2) + "\n", encoding="utf-8")
+    if answers_only:
+        search = json.loads((out / "search_eval.json").read_text(encoding="utf-8"))
+    else:
+        search = evaluate_search(index, questions, users)
+        (out / "search_eval.json").write_text(json.dumps(search, indent=2) + "\n", encoding="utf-8")
+    answers = evaluate_answers(index, questions, users, settings)
     (out / "answer_eval.json").write_text(json.dumps(answers, indent=2) + "\n", encoding="utf-8")
     write_markdown(search, answers, out / "summary.md")
-    print(json.dumps({"search": search["methods"], "leaks": search["restricted_leaks"], "answers": answers.get("status")}, indent=2))
+    print(json.dumps({"search": search["methods"], "leaks": search["restricted_leaks"], "answers": answers}, indent=2)[:4000])
 
 
 if __name__ == "__main__":

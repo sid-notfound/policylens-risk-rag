@@ -12,6 +12,9 @@ class Settings(BaseSettings):
 
     openrouter_api_key: str = ""
     openrouter_model: str = "z-ai/glm-5.3:free"
+    gemini_api_key: str = ""
+    gemini_model: str = "gemini-3.5-flash-lite"
+    gemini_fallback_models: str = "gemini-3.8-flash,gemini-3.5-flash,gemini-4-hydrogen"
     admin_token: str = "change-me"
     enable_rerank: bool = True
     as_of_date: str = "2026-12-17"
@@ -34,3 +37,15 @@ class Settings(BaseSettings):
 @lru_cache
 def get_settings() -> Settings:
     return Settings()
+
+
+def llm_configured(settings: Settings | None = None) -> bool:
+    current = settings or get_settings()
+    return bool(current.gemini_api_key or current.openrouter_api_key)
+
+
+def active_model_name(settings: Settings | None = None) -> str:
+    current = settings or get_settings()
+    if current.gemini_api_key:
+        return current.gemini_model
+    return current.openrouter_model
